@@ -1,0 +1,45 @@
+# Knowledge Base — Source Configuration
+# Defines YouTube channels, local files, and web articles for batch ingestion.
+
+domains:
+  fantasy_football:
+    season: 2025
+    default_content_tag: preview
+
+    channels:
+      - name: "JJ Zachariason / Late Round"
+        url: "https://www.youtube.com/@LateRoundFF"
+        analyst: jj
+        trust_tier: core
+        cutoff: "2024-12-01"
+
+      - name: "FantasyPoints / Scott Barrett"
+        url: "https://www.youtube.com/@FantasyPoints"
+        analyst: barrett
+        trust_tier: core
+        cutoff: "2024-12-01"
+
+      - name: "Hayden Winks / Underdog"
+        url: "https://www.youtube.com/@UnderdogFantasy"
+        analyst: winks
+        trust_tier: core
+        cutoff: "2024-12-01"
+
+    files: []
+    # Example file entries:
+    # - path: "data/articles/barrett-rb-tiers-2025.pdf"
+    #   analyst: barrett
+    #   trust_tier: core
+    #   title: "2025 RB Tiers"
+    #   published_at: "2025-07-15"
+    #   content_tag: preview
+
+    articles: []
+    # Example article entries (web URLs):
+    # - url: "https://www.fantasypoints.com/nfl/articles/2025/anatomy-of-a-league-winner"
+    #   analyst: barrett
+    #   trust_tier: core
+    #   title: "Anatomy of a League Winner"
+    #   published_at: "2025-03-15"
+    #   content_tag: evergreen
+    #   cookies: "data/cookies/fantasypoints.txt"  # optional, for paywalled sites
