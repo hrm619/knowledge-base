@@ -11,19 +11,19 @@ domains:
         url: "https://www.youtube.com/@LateRoundFF"
         analyst: jj
         trust_tier: core
-        cutoff: "2024-12-01"
+        cutoff: "2026-04-01"
 
       - name: "FantasyPoints / Scott Barrett"
         url: "https://www.youtube.com/@FantasyPoints"
         analyst: barrett
         trust_tier: core
-        cutoff: "2024-12-01"
+        cutoff: "2026-04-01"
 
       - name: "Hayden Winks / Underdog"
         url: "https://www.youtube.com/@UnderdogFantasy"
         analyst: winks
         trust_tier: core
-        cutoff: "2024-12-01"
+        cutoff: "2026-04-01"
 
     files: []
     # Example file entries:
