@@ -1,11 +1,9 @@
-from pathlib import Path
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
 
 import chromadb
 import pytest
 
 from knowledge_base.batch import (
-    BatchResult,
     fetch_channel_urls,
     run_batch,
     _resolve_content_tag,
@@ -100,7 +98,10 @@ def test_fetch_channel_urls(mock_fetch):
 
 
 def test_dry_run_returns_results_without_api_calls(
-    batch_settings, batch_kb_conn, batch_chroma, mock_openai_client,
+    batch_settings,
+    batch_kb_conn,
+    batch_chroma,
+    mock_openai_client,
 ):
     config = _make_config(
         channels=[_make_channel()],
@@ -124,8 +125,12 @@ def test_dry_run_returns_results_without_api_calls(
 @patch("knowledge_base.batch.ingest_url")
 @patch("knowledge_base.batch.fetch_channel_urls")
 def test_run_batch_processes_channels(
-    mock_fetch, mock_ingest,
-    batch_settings, batch_kb_conn, batch_chroma, mock_openai_client,
+    mock_fetch,
+    mock_ingest,
+    batch_settings,
+    batch_kb_conn,
+    batch_chroma,
+    mock_openai_client,
 ):
     mock_fetch.return_value = ["https://youtube.com/watch?v=a"]
     mock_ingest.return_value = "content-id-1"
@@ -154,8 +159,12 @@ def test_run_batch_processes_channels(
 @patch("knowledge_base.batch.ingest_url")
 @patch("knowledge_base.batch.fetch_channel_urls")
 def test_run_batch_continues_on_failure(
-    mock_fetch, mock_ingest,
-    batch_settings, batch_kb_conn, batch_chroma, mock_openai_client,
+    mock_fetch,
+    mock_ingest,
+    batch_settings,
+    batch_kb_conn,
+    batch_chroma,
+    mock_openai_client,
 ):
     mock_fetch.return_value = ["https://youtube.com/watch?v=a", "https://youtube.com/watch?v=b"]
     mock_ingest.side_effect = [RuntimeError("transcription failed"), "content-id-2"]
@@ -176,12 +185,15 @@ def test_run_batch_continues_on_failure(
     )
     assert len(results) == 2
     assert results[0].status == "failed"
-    assert "transcription failed" in results[0].error
+    assert results[0].error is not None and "transcription failed" in results[0].error
     assert results[1].status == "ingested"
 
 
 def test_domain_filter(
-    batch_settings, batch_kb_conn, batch_chroma, mock_openai_client,
+    batch_settings,
+    batch_kb_conn,
+    batch_chroma,
+    mock_openai_client,
 ):
     config = SourcesConfig(
         domains={
@@ -215,7 +227,11 @@ def test_resolve_content_tag():
 @patch("knowledge_base.batch.ingest_file")
 def test_run_batch_processes_files(
     mock_ingest,
-    batch_settings, batch_kb_conn, batch_chroma, mock_openai_client, tmp_path,
+    batch_settings,
+    batch_kb_conn,
+    batch_chroma,
+    mock_openai_client,
+    tmp_path,
 ):
     f = tmp_path / "article.txt"
     f.write_text("Test content")
@@ -256,7 +272,10 @@ def _make_article(**overrides):
 
 
 def test_dry_run_includes_articles(
-    batch_settings, batch_kb_conn, batch_chroma, mock_openai_client,
+    batch_settings,
+    batch_kb_conn,
+    batch_chroma,
+    mock_openai_client,
 ):
     config = _make_config(articles=[_make_article()])
     results = run_batch(
@@ -277,7 +296,10 @@ def test_dry_run_includes_articles(
 @patch("knowledge_base.batch.ingest_web")
 def test_run_batch_processes_articles(
     mock_ingest,
-    batch_settings, batch_kb_conn, batch_chroma, mock_openai_client,
+    batch_settings,
+    batch_kb_conn,
+    batch_chroma,
+    mock_openai_client,
 ):
     mock_ingest.return_value = "content-id-a1"
     batch_kb_conn.execute(
@@ -308,7 +330,10 @@ def test_run_batch_processes_articles(
 @patch("knowledge_base.batch.ingest_web")
 def test_run_batch_article_failure_continues(
     mock_ingest,
-    batch_settings, batch_kb_conn, batch_chroma, mock_openai_client,
+    batch_settings,
+    batch_kb_conn,
+    batch_chroma,
+    mock_openai_client,
 ):
     mock_ingest.side_effect = RuntimeError("extraction failed")
 
@@ -323,4 +348,4 @@ def test_run_batch_article_failure_continues(
     )
     assert len(results) == 1
     assert results[0].status == "failed"
-    assert "extraction failed" in results[0].error
+    assert results[0].error is not None and "extraction failed" in results[0].error

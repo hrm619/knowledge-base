@@ -93,27 +93,19 @@ def mark_synced(
 
 
 def is_synced(conn: sqlite3.Connection, content_id: str) -> bool:
-    row = conn.execute(
-        "SELECT 1 FROM vector_sync WHERE content_id = ?", (content_id,)
-    ).fetchone()
+    row = conn.execute("SELECT 1 FROM vector_sync WHERE content_id = ?", (content_id,)).fetchone()
     return row is not None
 
 
-def list_synced(
-    conn: sqlite3.Connection, domain: str | None = None
-) -> list[dict]:
+def list_synced(conn: sqlite3.Connection, domain: str | None = None) -> list[dict]:
     if domain:
-        rows = conn.execute(
-            "SELECT * FROM vector_sync WHERE domain = ?", (domain,)
-        ).fetchall()
+        rows = conn.execute("SELECT * FROM vector_sync WHERE domain = ?", (domain,)).fetchall()
     else:
         rows = conn.execute("SELECT * FROM vector_sync").fetchall()
     return [dict(r) for r in rows]
 
 
-def fetch_content_items(
-    ra_conn: sqlite3.Connection, domain_name: str | None = None
-) -> list[dict]:
+def fetch_content_items(ra_conn: sqlite3.Connection, domain_name: str | None = None) -> list[dict]:
     sql = FETCH_CONTENT_SQL
     params: list = []
     if domain_name:
@@ -153,20 +145,26 @@ def insert_content_record(
             url, published_at, season, content_tag, raw_text_hash, word_count, ingested_at)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         (
-            content_id, domain, title, analyst, source_type, trust_tier,
-            url, published_at, season, content_tag, raw_text_hash, word_count,
+            content_id,
+            domain,
+            title,
+            analyst,
+            source_type,
+            trust_tier,
+            url,
+            published_at,
+            season,
+            content_tag,
+            raw_text_hash,
+            word_count,
             datetime.now(timezone.utc).isoformat(),
         ),
     )
     conn.commit()
 
 
-def get_content_by_hash(
-    conn: sqlite3.Connection, raw_text_hash: str
-) -> dict | None:
-    row = conn.execute(
-        "SELECT * FROM content_record WHERE raw_text_hash = ?", (raw_text_hash,)
-    ).fetchone()
+def get_content_by_hash(conn: sqlite3.Connection, raw_text_hash: str) -> dict | None:
+    row = conn.execute("SELECT * FROM content_record WHERE raw_text_hash = ?", (raw_text_hash,)).fetchone()
     return dict(row) if row else None
 
 

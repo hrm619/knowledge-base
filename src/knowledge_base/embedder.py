@@ -12,13 +12,13 @@ def get_openai_client(api_key: str) -> openai.OpenAI:
     return openai.OpenAI(api_key=api_key)
 
 
-def get_chroma_client(persist_dir: str) -> chromadb.PersistentClient:
+def get_chroma_client(persist_dir: str) -> chromadb.ClientAPI:
+    # PersistentClient is a factory function, not a type — annotate with the
+    # ClientAPI interface it returns (also what run_batch/search consume).
     return chromadb.PersistentClient(path=persist_dir)
 
 
-def get_or_create_collection(
-    client: chromadb.ClientAPI, domain: str
-) -> chromadb.Collection:
+def get_or_create_collection(client: chromadb.ClientAPI, domain: str) -> chromadb.Collection:
     return client.get_or_create_collection(
         name=domain,
         metadata={"hnsw:space": "cosine"},
@@ -53,14 +53,14 @@ def store_chunks(
 ) -> None:
     collection.add(
         ids=[c.chunk_id for c in chunks],
-        embeddings=embeddings,
+        # chromadb types `embeddings` invariantly (list[Sequence[int | float]]); our
+        # list[list[float]] is structurally valid but trips list invariance, not a real bug.
+        embeddings=embeddings,  # ty: ignore[invalid-argument-type]
         documents=[c.text for c in chunks],
         metadatas=[c.metadata for c in chunks],
     )
     logger.info("Stored %d chunks in collection '%s'", len(chunks), collection.name)
 
 
-def delete_chunks_for_content(
-    content_id: str, collection: chromadb.Collection
-) -> None:
+def delete_chunks_for_content(content_id: str, collection: chromadb.Collection) -> None:
     collection.delete(where={"content_id": content_id})

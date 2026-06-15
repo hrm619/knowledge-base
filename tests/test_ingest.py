@@ -1,12 +1,11 @@
-from pathlib import Path
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
 
 import pytest
 
 import chromadb
 
 from knowledge_base.config import Settings
-from knowledge_base.db import get_kb_connection, migrate_kb, get_content_by_hash
+from knowledge_base.db import get_kb_connection, migrate_kb
 from knowledge_base.ingest import (
     _compute_hash,
     _check_duplicate,
@@ -58,8 +57,13 @@ def test_check_duplicate_no_match(ingest_kb_conn, ingest_chroma):
 @patch("yt_transcriber.pipeline.process_url_to_transcript")
 @patch("knowledge_base.ingest.embed_chunks")
 def test_ingest_url_full_flow(
-    mock_embed, mock_transcript, mock_meta,
-    ingest_kb_conn, ingest_settings, ingest_chroma, mock_openai_client,
+    mock_embed,
+    mock_transcript,
+    mock_meta,
+    ingest_kb_conn,
+    ingest_settings,
+    ingest_chroma,
+    mock_openai_client,
 ):
     mock_meta.return_value = {
         "title": "Test Video",
@@ -83,18 +87,14 @@ def test_ingest_url_full_flow(
     )
 
     assert content_id
-    row = ingest_kb_conn.execute(
-        "SELECT * FROM content_record WHERE content_id = ?", (content_id,)
-    ).fetchone()
+    row = ingest_kb_conn.execute("SELECT * FROM content_record WHERE content_id = ?", (content_id,)).fetchone()
     assert row is not None
     assert dict(row)["analyst"] == "winks"
     assert dict(row)["content_tag"] == "preview"
     assert dict(row)["domain"] == "fantasy_football"
 
     # vector_sync should also be recorded
-    sync = ingest_kb_conn.execute(
-        "SELECT * FROM vector_sync WHERE content_id = ?", (content_id,)
-    ).fetchone()
+    sync = ingest_kb_conn.execute("SELECT * FROM vector_sync WHERE content_id = ?", (content_id,)).fetchone()
     assert sync is not None
 
 
@@ -102,8 +102,13 @@ def test_ingest_url_full_flow(
 @patch("yt_transcriber.pipeline.process_url_to_transcript")
 @patch("knowledge_base.ingest.embed_chunks")
 def test_ingest_url_dedup_skips(
-    mock_embed, mock_transcript, mock_meta,
-    ingest_kb_conn, ingest_settings, ingest_chroma, mock_openai_client,
+    mock_embed,
+    mock_transcript,
+    mock_meta,
+    ingest_kb_conn,
+    ingest_settings,
+    ingest_chroma,
+    mock_openai_client,
 ):
     mock_meta.return_value = {"title": "T", "published_at": "", "uploader": ""}
     mock_transcript.return_value = "Duplicate content text for dedup testing."
@@ -111,15 +116,27 @@ def test_ingest_url_dedup_skips(
 
     id1 = ingest_url(
         url="https://youtube.com/watch?v=x",
-        analyst="a", trust_tier="core", domain="ingest_test", season=0, content_tag="",
-        settings=ingest_settings, kb_conn=ingest_kb_conn,
-        chroma_client=ingest_chroma, openai_client=mock_openai_client,
+        analyst="a",
+        trust_tier="core",
+        domain="ingest_test",
+        season=0,
+        content_tag="",
+        settings=ingest_settings,
+        kb_conn=ingest_kb_conn,
+        chroma_client=ingest_chroma,
+        openai_client=mock_openai_client,
     )
     id2 = ingest_url(
         url="https://youtube.com/watch?v=y",
-        analyst="a", trust_tier="core", domain="ingest_test", season=0, content_tag="",
-        settings=ingest_settings, kb_conn=ingest_kb_conn,
-        chroma_client=ingest_chroma, openai_client=mock_openai_client,
+        analyst="a",
+        trust_tier="core",
+        domain="ingest_test",
+        season=0,
+        content_tag="",
+        settings=ingest_settings,
+        kb_conn=ingest_kb_conn,
+        chroma_client=ingest_chroma,
+        openai_client=mock_openai_client,
     )
     assert id1 == id2
     # embed_chunks should only be called once
@@ -130,8 +147,13 @@ def test_ingest_url_dedup_skips(
 @patch("yt_transcriber.pipeline.process_url_to_transcript")
 @patch("knowledge_base.ingest.embed_chunks")
 def test_ingest_url_force_re_ingests(
-    mock_embed, mock_transcript, mock_meta,
-    ingest_kb_conn, ingest_settings, ingest_chroma, mock_openai_client,
+    mock_embed,
+    mock_transcript,
+    mock_meta,
+    ingest_kb_conn,
+    ingest_settings,
+    ingest_chroma,
+    mock_openai_client,
 ):
     mock_meta.return_value = {"title": "T", "published_at": "", "uploader": ""}
     mock_transcript.return_value = "Content to re-ingest with force."
@@ -139,15 +161,27 @@ def test_ingest_url_force_re_ingests(
 
     id1 = ingest_url(
         url="https://youtube.com/watch?v=x",
-        analyst="a", trust_tier="core", domain="ingest_test", season=0, content_tag="",
-        settings=ingest_settings, kb_conn=ingest_kb_conn,
-        chroma_client=ingest_chroma, openai_client=mock_openai_client,
+        analyst="a",
+        trust_tier="core",
+        domain="ingest_test",
+        season=0,
+        content_tag="",
+        settings=ingest_settings,
+        kb_conn=ingest_kb_conn,
+        chroma_client=ingest_chroma,
+        openai_client=mock_openai_client,
     )
     id2 = ingest_url(
         url="https://youtube.com/watch?v=x",
-        analyst="a", trust_tier="core", domain="ingest_test", season=0, content_tag="",
-        settings=ingest_settings, kb_conn=ingest_kb_conn,
-        chroma_client=ingest_chroma, openai_client=mock_openai_client,
+        analyst="a",
+        trust_tier="core",
+        domain="ingest_test",
+        season=0,
+        content_tag="",
+        settings=ingest_settings,
+        kb_conn=ingest_kb_conn,
+        chroma_client=ingest_chroma,
+        openai_client=mock_openai_client,
         force=True,
     )
     assert id1 != id2  # New content_id after force
@@ -156,7 +190,12 @@ def test_ingest_url_force_re_ingests(
 
 @patch("knowledge_base.ingest.embed_chunks")
 def test_ingest_file_txt(
-    mock_embed, ingest_kb_conn, ingest_settings, ingest_chroma, mock_openai_client, tmp_path,
+    mock_embed,
+    ingest_kb_conn,
+    ingest_settings,
+    ingest_chroma,
+    mock_openai_client,
+    tmp_path,
 ):
     f = tmp_path / "article.txt"
     f.write_text("This is a test article about RB aging curves and fantasy football.")
@@ -177,32 +216,49 @@ def test_ingest_file_txt(
     )
 
     assert content_id
-    row = ingest_kb_conn.execute(
-        "SELECT * FROM content_record WHERE content_id = ?", (content_id,)
-    ).fetchone()
+    row = ingest_kb_conn.execute("SELECT * FROM content_record WHERE content_id = ?", (content_id,)).fetchone()
     assert dict(row)["analyst"] == "barrett"
     assert dict(row)["source_type"] == "article"  # .txt -> article
 
 
 @patch("knowledge_base.ingest.embed_chunks")
 def test_ingest_file_dedup(
-    mock_embed, ingest_kb_conn, ingest_settings, ingest_chroma, mock_openai_client, tmp_path,
+    mock_embed,
+    ingest_kb_conn,
+    ingest_settings,
+    ingest_chroma,
+    mock_openai_client,
+    tmp_path,
 ):
     f = tmp_path / "article.txt"
     f.write_text("Same content for dedup test in file ingestion.")
     mock_embed.return_value = [[0.1] * 1536]
 
     id1 = ingest_file(
-        file_path=f, analyst="a", trust_tier="core", domain="ingest_test",
-        title="T", season=0, content_tag="",
-        settings=ingest_settings, kb_conn=ingest_kb_conn,
-        chroma_client=ingest_chroma, openai_client=mock_openai_client,
+        file_path=f,
+        analyst="a",
+        trust_tier="core",
+        domain="ingest_test",
+        title="T",
+        season=0,
+        content_tag="",
+        settings=ingest_settings,
+        kb_conn=ingest_kb_conn,
+        chroma_client=ingest_chroma,
+        openai_client=mock_openai_client,
     )
     id2 = ingest_file(
-        file_path=f, analyst="a", trust_tier="core", domain="ingest_test",
-        title="T", season=0, content_tag="",
-        settings=ingest_settings, kb_conn=ingest_kb_conn,
-        chroma_client=ingest_chroma, openai_client=mock_openai_client,
+        file_path=f,
+        analyst="a",
+        trust_tier="core",
+        domain="ingest_test",
+        title="T",
+        season=0,
+        content_tag="",
+        settings=ingest_settings,
+        kb_conn=ingest_kb_conn,
+        chroma_client=ingest_chroma,
+        openai_client=mock_openai_client,
     )
     assert id1 == id2
     assert mock_embed.call_count == 1
@@ -220,8 +276,12 @@ SAMPLE_WEB_TEXT = (
 @patch("knowledge_base.web.fetch_and_extract")
 @patch("knowledge_base.ingest.embed_chunks")
 def test_ingest_web_full_flow(
-    mock_embed, mock_fetch,
-    ingest_kb_conn, ingest_settings, ingest_chroma, mock_openai_client,
+    mock_embed,
+    mock_fetch,
+    ingest_kb_conn,
+    ingest_settings,
+    ingest_chroma,
+    mock_openai_client,
 ):
     mock_fetch.return_value = WebContent(
         text=SAMPLE_WEB_TEXT,
@@ -245,9 +305,7 @@ def test_ingest_web_full_flow(
     )
 
     assert content_id
-    row = ingest_kb_conn.execute(
-        "SELECT * FROM content_record WHERE content_id = ?", (content_id,)
-    ).fetchone()
+    row = ingest_kb_conn.execute("SELECT * FROM content_record WHERE content_id = ?", (content_id,)).fetchone()
     assert row is not None
     record = dict(row)
     assert record["analyst"] == "barrett"
@@ -256,34 +314,51 @@ def test_ingest_web_full_flow(
     assert record["title"] == "RB Aging Curves"
     assert record["published_at"] == "2025-03-15"
 
-    sync = ingest_kb_conn.execute(
-        "SELECT * FROM vector_sync WHERE content_id = ?", (content_id,)
-    ).fetchone()
+    sync = ingest_kb_conn.execute("SELECT * FROM vector_sync WHERE content_id = ?", (content_id,)).fetchone()
     assert sync is not None
 
 
 @patch("knowledge_base.web.fetch_and_extract")
 @patch("knowledge_base.ingest.embed_chunks")
 def test_ingest_web_dedup_skips(
-    mock_embed, mock_fetch,
-    ingest_kb_conn, ingest_settings, ingest_chroma, mock_openai_client,
+    mock_embed,
+    mock_fetch,
+    ingest_kb_conn,
+    ingest_settings,
+    ingest_chroma,
+    mock_openai_client,
 ):
     mock_fetch.return_value = WebContent(
-        text=SAMPLE_WEB_TEXT, title="T", author="", published_at="",
+        text=SAMPLE_WEB_TEXT,
+        title="T",
+        author="",
+        published_at="",
     )
     mock_embed.return_value = [[0.1] * 1536]
 
     id1 = ingest_web(
         url="https://example.com/a",
-        analyst="a", trust_tier="core", domain="ingest_test", season=0, content_tag="",
-        settings=ingest_settings, kb_conn=ingest_kb_conn,
-        chroma_client=ingest_chroma, openai_client=mock_openai_client,
+        analyst="a",
+        trust_tier="core",
+        domain="ingest_test",
+        season=0,
+        content_tag="",
+        settings=ingest_settings,
+        kb_conn=ingest_kb_conn,
+        chroma_client=ingest_chroma,
+        openai_client=mock_openai_client,
     )
     id2 = ingest_web(
         url="https://example.com/b",
-        analyst="a", trust_tier="core", domain="ingest_test", season=0, content_tag="",
-        settings=ingest_settings, kb_conn=ingest_kb_conn,
-        chroma_client=ingest_chroma, openai_client=mock_openai_client,
+        analyst="a",
+        trust_tier="core",
+        domain="ingest_test",
+        season=0,
+        content_tag="",
+        settings=ingest_settings,
+        kb_conn=ingest_kb_conn,
+        chroma_client=ingest_chroma,
+        openai_client=mock_openai_client,
     )
     assert id1 == id2
     assert mock_embed.call_count == 1
@@ -292,25 +367,44 @@ def test_ingest_web_dedup_skips(
 @patch("knowledge_base.web.fetch_and_extract")
 @patch("knowledge_base.ingest.embed_chunks")
 def test_ingest_web_force_re_ingests(
-    mock_embed, mock_fetch,
-    ingest_kb_conn, ingest_settings, ingest_chroma, mock_openai_client,
+    mock_embed,
+    mock_fetch,
+    ingest_kb_conn,
+    ingest_settings,
+    ingest_chroma,
+    mock_openai_client,
 ):
     mock_fetch.return_value = WebContent(
-        text=SAMPLE_WEB_TEXT, title="T", author="", published_at="",
+        text=SAMPLE_WEB_TEXT,
+        title="T",
+        author="",
+        published_at="",
     )
     mock_embed.return_value = [[0.1] * 1536]
 
     id1 = ingest_web(
         url="https://example.com/a",
-        analyst="a", trust_tier="core", domain="ingest_test", season=0, content_tag="",
-        settings=ingest_settings, kb_conn=ingest_kb_conn,
-        chroma_client=ingest_chroma, openai_client=mock_openai_client,
+        analyst="a",
+        trust_tier="core",
+        domain="ingest_test",
+        season=0,
+        content_tag="",
+        settings=ingest_settings,
+        kb_conn=ingest_kb_conn,
+        chroma_client=ingest_chroma,
+        openai_client=mock_openai_client,
     )
     id2 = ingest_web(
         url="https://example.com/a",
-        analyst="a", trust_tier="core", domain="ingest_test", season=0, content_tag="",
-        settings=ingest_settings, kb_conn=ingest_kb_conn,
-        chroma_client=ingest_chroma, openai_client=mock_openai_client,
+        analyst="a",
+        trust_tier="core",
+        domain="ingest_test",
+        season=0,
+        content_tag="",
+        settings=ingest_settings,
+        kb_conn=ingest_kb_conn,
+        chroma_client=ingest_chroma,
+        openai_client=mock_openai_client,
         force=True,
     )
     assert id1 != id2
@@ -320,47 +414,69 @@ def test_ingest_web_force_re_ingests(
 @patch("knowledge_base.web.fetch_and_extract")
 @patch("knowledge_base.ingest.embed_chunks")
 def test_ingest_web_title_override(
-    mock_embed, mock_fetch,
-    ingest_kb_conn, ingest_settings, ingest_chroma, mock_openai_client,
+    mock_embed,
+    mock_fetch,
+    ingest_kb_conn,
+    ingest_settings,
+    ingest_chroma,
+    mock_openai_client,
 ):
     mock_fetch.return_value = WebContent(
-        text=SAMPLE_WEB_TEXT, title="Auto Title", author="", published_at="",
+        text=SAMPLE_WEB_TEXT,
+        title="Auto Title",
+        author="",
+        published_at="",
     )
     mock_embed.return_value = [[0.1] * 1536]
 
     content_id = ingest_web(
         url="https://example.com/a",
-        analyst="a", trust_tier="core", domain="ingest_test", season=0, content_tag="",
-        settings=ingest_settings, kb_conn=ingest_kb_conn,
-        chroma_client=ingest_chroma, openai_client=mock_openai_client,
+        analyst="a",
+        trust_tier="core",
+        domain="ingest_test",
+        season=0,
+        content_tag="",
+        settings=ingest_settings,
+        kb_conn=ingest_kb_conn,
+        chroma_client=ingest_chroma,
+        openai_client=mock_openai_client,
         title_override="Manual Title",
     )
 
-    row = ingest_kb_conn.execute(
-        "SELECT title FROM content_record WHERE content_id = ?", (content_id,)
-    ).fetchone()
+    row = ingest_kb_conn.execute("SELECT title FROM content_record WHERE content_id = ?", (content_id,)).fetchone()
     assert dict(row)["title"] == "Manual Title"
 
 
 @patch("knowledge_base.web.fetch_and_extract")
 @patch("knowledge_base.ingest.embed_chunks")
 def test_ingest_web_falls_back_to_url_as_title(
-    mock_embed, mock_fetch,
-    ingest_kb_conn, ingest_settings, ingest_chroma, mock_openai_client,
+    mock_embed,
+    mock_fetch,
+    ingest_kb_conn,
+    ingest_settings,
+    ingest_chroma,
+    mock_openai_client,
 ):
     mock_fetch.return_value = WebContent(
-        text=SAMPLE_WEB_TEXT, title="", author="", published_at="",
+        text=SAMPLE_WEB_TEXT,
+        title="",
+        author="",
+        published_at="",
     )
     mock_embed.return_value = [[0.1] * 1536]
 
     content_id = ingest_web(
         url="https://example.com/no-title",
-        analyst="a", trust_tier="core", domain="ingest_test", season=0, content_tag="",
-        settings=ingest_settings, kb_conn=ingest_kb_conn,
-        chroma_client=ingest_chroma, openai_client=mock_openai_client,
+        analyst="a",
+        trust_tier="core",
+        domain="ingest_test",
+        season=0,
+        content_tag="",
+        settings=ingest_settings,
+        kb_conn=ingest_kb_conn,
+        chroma_client=ingest_chroma,
+        openai_client=mock_openai_client,
     )
 
-    row = ingest_kb_conn.execute(
-        "SELECT title FROM content_record WHERE content_id = ?", (content_id,)
-    ).fetchone()
+    row = ingest_kb_conn.execute("SELECT title FROM content_record WHERE content_id = ?", (content_id,)).fetchone()
     assert dict(row)["title"] == "https://example.com/no-title"

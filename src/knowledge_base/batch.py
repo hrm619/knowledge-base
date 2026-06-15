@@ -2,7 +2,7 @@
 
 import logging
 import sqlite3
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -11,7 +11,7 @@ import openai
 
 from knowledge_base.config import Settings
 from knowledge_base.ingest import ingest_file, ingest_url, ingest_web
-from knowledge_base.sources import ArticleEntry, ChannelEntry, FileEntry, SourcesConfig
+from knowledge_base.sources import ChannelEntry, SourcesConfig
 
 logger = logging.getLogger(__name__)
 
@@ -31,9 +31,7 @@ def fetch_channel_urls(channel: ChannelEntry) -> list[str]:
     """Fetch video URLs from a YouTube channel since its cutoff date."""
     from yt_transcriber.channels import fetch_recent_videos
 
-    cutoff_dt = datetime.strptime(channel.cutoff, "%Y-%m-%d").replace(
-        tzinfo=timezone.utc
-    )
+    cutoff_dt = datetime.strptime(channel.cutoff, "%Y-%m-%d").replace(tzinfo=timezone.utc)
     return fetch_recent_videos(channel.url, cutoff_dt)
 
 
@@ -46,8 +44,8 @@ def run_batch(
     domain_filter: str | None,
     settings: Settings,
     kb_conn: sqlite3.Connection,
-    chroma_client: chromadb.ClientAPI,
-    openai_client: openai.OpenAI,
+    chroma_client: chromadb.ClientAPI | None,
+    openai_client: openai.OpenAI | None,
     dry_run: bool = False,
     config_dir: Path | None = None,
 ) -> list[BatchResult]:
@@ -75,6 +73,9 @@ def run_batch(
                     )
                 )
                 continue
+
+            # Past the dry_run guard, real ingestion runs: clients are required.
+            assert chroma_client is not None and openai_client is not None
 
             try:
                 urls = fetch_channel_urls(channel)
@@ -158,6 +159,9 @@ def run_batch(
                 )
                 continue
 
+            # Past the dry_run guard, real ingestion runs: clients are required.
+            assert chroma_client is not None and openai_client is not None
+
             try:
                 content_id = ingest_file(
                     file_path=file_path,
@@ -217,6 +221,9 @@ def run_batch(
                     )
                 )
                 continue
+
+            # Past the dry_run guard, real ingestion runs: clients are required.
+            assert chroma_client is not None and openai_client is not None
 
             cookies_path = None
             if article.cookies:

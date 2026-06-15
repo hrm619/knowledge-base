@@ -1,5 +1,4 @@
 from knowledge_base.chunker import (
-    Chunk,
     build_metadata_header,
     chunk_text,
     count_tokens,

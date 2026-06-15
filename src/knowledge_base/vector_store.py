@@ -43,10 +43,12 @@ def search(
         search_results.append(
             SearchResult(
                 chunk_id=chunk_id,
-                content_id=meta.get("content_id", ""),
+                # chromadb metadata values are str|int|float|bool — coerce to the
+                # str/dict the dataclass declares rather than trusting the loose stub.
+                content_id=str(meta.get("content_id", "")),
                 text=results["documents"][0][i] if results["documents"] else "",
                 distance=results["distances"][0][i] if results["distances"] else 0.0,
-                metadata=meta,
+                metadata=dict(meta),
             )
         )
 

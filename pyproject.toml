@@ -19,7 +19,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7.0.0"]
+dev = [
+    "pytest>=7.0.0",
+    "ruff>=0.1.0",
+    "ty>=0.0.49,<0.1",  # pre-1.0: pin to a compatible range so a stricter release can't break CI unexpectedly
+]
 
 [project.scripts]
 kb = "knowledge_base.cli:cli"
@@ -30,3 +34,20 @@ allow-direct-references = true
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+# Pyflakes (F) plus the pycodestyle subset ruff enables by default.
+# E501 (line-too-long) is intentionally omitted — some metadata/prompt lines are long by design.
+select = ["E4", "E7", "E9", "F"]
+
+# Formatter inherits line-length/target-version from [tool.ruff], so no separate config is needed.
+
+[tool.ty]
+# Astral's type checker (Rust). Run with `uv run ty check src/ tests/`.
+# src/ and tests/ are gated in CI. chromadb's loosely-typed query results are coerced
+# explicitly at the boundary (vector_store.py); the one unavoidable stub-invariance case
+# (embedder.add) carries an inline `# ty: ignore` with rationale. Keep `ty check` green.

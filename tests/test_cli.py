@@ -11,17 +11,11 @@ from knowledge_base.cli import cli
 @patch("knowledge_base.cli.get_ra_connection")
 @patch("knowledge_base.cli.fetch_content_items")
 @patch("knowledge_base.cli.list_synced")
-def test_status_shows_counts(
-    mock_synced, mock_fetch, mock_ra_conn, mock_migrate, mock_kb_conn, mock_settings
-):
-    mock_settings.return_value = MagicMock(
-        kb_db_path=":memory:", ra_db_path=":memory:", log_level="WARNING"
-    )
+def test_status_shows_counts(mock_synced, mock_fetch, mock_ra_conn, mock_migrate, mock_kb_conn, mock_settings):
+    mock_settings.return_value = MagicMock(kb_db_path=":memory:", ra_db_path=":memory:", log_level="WARNING")
     mock_kb_conn.return_value = MagicMock()
     mock_fetch.return_value = [{"content_id": "c1"}, {"content_id": "c2"}]
-    mock_synced.return_value = [
-        {"content_id": "c1", "domain": "nfl", "chunk_count": 10}
-    ]
+    mock_synced.return_value = [{"content_id": "c1", "domain": "nfl", "chunk_count": 10}]
 
     runner = CliRunner()
     result = runner.invoke(cli, ["status"])
@@ -35,12 +29,8 @@ def test_status_shows_counts(
 @patch("knowledge_base.cli.migrate_kb")
 @patch("knowledge_base.cli.get_ra_connection")
 @patch("knowledge_base.cli.fetch_unsynced_content")
-def test_backfill_dry_run(
-    mock_unsynced, mock_ra_conn, mock_migrate, mock_kb_conn, mock_settings
-):
-    mock_settings.return_value = MagicMock(
-        kb_db_path=":memory:", ra_db_path=":memory:", log_level="WARNING"
-    )
+def test_backfill_dry_run(mock_unsynced, mock_ra_conn, mock_migrate, mock_kb_conn, mock_settings):
+    mock_settings.return_value = MagicMock(kb_db_path=":memory:", ra_db_path=":memory:", log_level="WARNING")
     mock_kb_conn.return_value = MagicMock()
     mock_unsynced.return_value = [
         {
@@ -64,12 +54,8 @@ def test_backfill_dry_run(
 @patch("knowledge_base.cli.migrate_kb")
 @patch("knowledge_base.cli.get_ra_connection")
 @patch("knowledge_base.cli.fetch_unsynced_content")
-def test_backfill_no_content(
-    mock_unsynced, mock_ra_conn, mock_migrate, mock_kb_conn, mock_settings
-):
-    mock_settings.return_value = MagicMock(
-        kb_db_path=":memory:", ra_db_path=":memory:", log_level="WARNING"
-    )
+def test_backfill_no_content(mock_unsynced, mock_ra_conn, mock_migrate, mock_kb_conn, mock_settings):
+    mock_settings.return_value = MagicMock(kb_db_path=":memory:", ra_db_path=":memory:", log_level="WARNING")
     mock_kb_conn.return_value = MagicMock()
     mock_unsynced.return_value = []
 

@@ -65,7 +65,7 @@ def _extract_markdown(path: Path) -> str:
     if content.startswith("---"):
         match = re.match(r"^---\s*\n.*?\n---\s*\n?", content, re.DOTALL)
         if match:
-            content = content[match.end():]
+            content = content[match.end() :]
     return content.strip()
 
 
