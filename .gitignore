@@ -9,3 +9,12 @@ data/processed/
 dist/
 build/
 .pytest_cache/
+
+# macOS
+.DS_Store
+
+# Runtime artifacts
+logs/
+
+# Auth cookies for paywalled scraping (sensitive — never commit)
+cookies/

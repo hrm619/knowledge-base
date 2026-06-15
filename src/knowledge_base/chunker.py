@@ -30,16 +30,14 @@ def count_tokens(text: str) -> int:
     return len(_get_encoding().encode(text))
 
 
-def build_metadata_header(
-    analyst: str, published_at: str | None, source_type: str
-) -> str:
+def build_metadata_header(analyst: str, published_at: str | None, source_type: str) -> str:
     date_part = published_at or "unknown"
     return f"[SOURCE: {analyst} | DATE: {date_part} | TYPE: {source_type}]"
 
 
 def _split_sentences(text: str) -> list[str]:
     """Split text into sentences on terminal punctuation + whitespace or newlines."""
-    parts = re.split(r'(?<=[.!?])\s+|\n+', text)
+    parts = re.split(r"(?<=[.!?])\s+|\n+", text)
     return [s.strip() for s in parts if s.strip()]
 
 
@@ -49,7 +47,7 @@ def _sentence_token_counts(sentences: list[str]) -> list[int]:
 
 
 def chunk_text(
-    text: str,
+    text: str | None,
     metadata: dict,
     chunk_size: int = 500,
     chunk_overlap: int = 50,

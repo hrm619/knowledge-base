@@ -71,10 +71,7 @@ def backfill(app: AppContext, domain: str | None, dry_run: bool, force: bool) ->
 
     if dry_run:
         for item in content:
-            click.echo(
-                f"  [{item['domain_name']}] {item['title']} "
-                f"({item['word_count']} words, {item['source_type']})"
-            )
+            click.echo(f"  [{item['domain_name']}] {item['title']} ({item['word_count']} words, {item['source_type']})")
         return
 
     persist_dir = str(Path(app.settings.chroma_persist_dir).expanduser())
@@ -114,12 +111,10 @@ def backfill(app: AppContext, domain: str | None, dry_run: bool, force: bool) ->
         )
 
         if not chunks:
-            click.echo(f"  Skipped (no chunks produced)")
+            click.echo("  Skipped (no chunks produced)")
             continue
 
-        embeddings = embed_chunks(
-            chunks, openai_client, model=app.settings.embedding_model
-        )
+        embeddings = embed_chunks(chunks, openai_client, model=app.settings.embedding_model)
         store_chunks(chunks, embeddings, collection)
 
         mark_synced(
@@ -156,8 +151,12 @@ def ingest() -> None:
 @click.option("--title", default=None, help="Override auto-detected title")
 @click.option("--published-at", default=None, help="Override auto-detected date (YYYY-MM-DD)")
 @click.option("--force", is_flag=True, help="Re-ingest even if content hash exists")
-@click.option("--cookies", default=None, type=click.Path(exists=True),
-              help="Netscape cookies.txt file for authenticated web fetching")
+@click.option(
+    "--cookies",
+    default=None,
+    type=click.Path(exists=True),
+    help="Netscape cookies.txt file for authenticated web fetching",
+)
 @pass_app
 def ingest_url_cmd(
     app: AppContext,
@@ -289,9 +288,7 @@ def ingest_file_cmd(
 @click.option("--domain", default=None, help="Only process this domain")
 @click.option("--dry-run", is_flag=True, help="Show what would be processed")
 @pass_app
-def ingest_batch_cmd(
-    app: AppContext, config_path: str, domain: str | None, dry_run: bool
-) -> None:
+def ingest_batch_cmd(app: AppContext, config_path: str, domain: str | None, dry_run: bool) -> None:
     """Batch ingest from a sources.yaml config file."""
     from knowledge_base.batch import run_batch
     from knowledge_base.embedder import get_chroma_client, get_openai_client
@@ -345,7 +342,7 @@ def ingest_batch_cmd(
             if r.status == "failed":
                 click.echo(f"  FAILED: {r.url_or_path} — {r.error}")
 
-        click.echo(f"\nSummary:")
+        click.echo("\nSummary:")
         click.echo(f"  Ingested: {ingested}  Skipped: {skipped}  Failed: {failed}")
         click.echo(f"  Total chunks: {total_chunks}")
 
@@ -432,11 +429,11 @@ def search(
         return
 
     for i, r in enumerate(all_results, 1):
-        click.echo(f"\n{'='*60}")
+        click.echo(f"\n{'=' * 60}")
         click.echo(f"Result {i} (distance: {r.distance:.4f})")
         click.echo(f"Source: {r.metadata.get('analyst', '?')} — {r.metadata.get('title', '?')}")
         click.echo(f"Type: {r.metadata.get('source_type', '?')} | Trust: {r.metadata.get('trust_tier', '?')}")
-        click.echo(f"-" * 60)
+        click.echo("-" * 60)
         # Show the chunk text without the metadata header
         lines = r.text.split("\n\n", 1)
         body = lines[1] if len(lines) > 1 else r.text

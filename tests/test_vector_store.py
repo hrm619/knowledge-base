@@ -1,5 +1,3 @@
-from unittest.mock import MagicMock
-
 from knowledge_base.chunker import Chunk
 from knowledge_base.embedder import store_chunks
 from knowledge_base.vector_store import SearchResult, build_where_filter, search
@@ -105,6 +103,7 @@ def test_build_where_filter_multiple():
 
 def test_build_where_filter_date_range():
     f = build_where_filter(date_from="2025-01-01", date_to="2025-12-31")
+    assert f is not None
     assert "$and" in f
     conditions = f["$and"]
     assert {"published_at": {"$gte": "2025-01-01"}} in conditions

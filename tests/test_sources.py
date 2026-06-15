@@ -6,10 +6,6 @@ from pydantic import ValidationError
 
 from knowledge_base.sources import (
     ArticleEntry,
-    ChannelEntry,
-    DomainConfig,
-    FileEntry,
-    SourcesConfig,
     load_sources_config,
 )
 
@@ -112,13 +108,7 @@ def test_invalid_cutoff_format(tmp_path):
 
 
 def test_missing_required_channel_fields(tmp_path):
-    data = {
-        "domains": {
-            "test": {
-                "channels": [{"name": "X", "url": "https://youtube.com/@x"}]
-            }
-        }
-    }
+    data = {"domains": {"test": {"channels": [{"name": "X", "url": "https://youtube.com/@x"}]}}}
     f = _write_yaml(tmp_path, data)
     with pytest.raises(ValidationError):
         load_sources_config(f)

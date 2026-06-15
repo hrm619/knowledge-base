@@ -30,6 +30,19 @@ uv run pytest -k "test_name"         # single test by name
 
 All OpenAI calls are mocked. ChromaDB uses in-memory client. No API keys needed for tests.
 
+## Lint, Format, Type-check (gated in CI)
+
+Astral tooling, installed via the `dev` extra (`uv pip install -e ".[dev]"`):
+
+```bash
+uv run ruff check src/ tests/          # lint
+uv run ruff format --check src/ tests/ # format check (drop `--check` to apply)
+uv run ty check src/ tests/            # type check
+uv run pytest                          # tests
+```
+
+`.github/workflows/ci.yml` runs all four on push to `main` and on PRs. Ruff (lint + format) and ty each gate **both** prod (`src/`) and tests (`tests/`) as separate steps; pytest exercises prod code through the suite. Any failure blocks the merge. Ruff config (`select = E4,E7,E9,F`, line-length 120) and ty live in `pyproject.toml`. Keep all four green when adding code.
+
 ## CLI Commands
 
 ```bash

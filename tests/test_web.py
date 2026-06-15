@@ -150,6 +150,4 @@ def test_fetch_and_extract_with_cookies(mock_cookie_fetch, mock_extract, mock_me
     )
 
     assert result.title == "Paywalled Article"
-    mock_cookie_fetch.assert_called_once_with(
-        "https://example.com/paywalled", "/path/to/cookies.txt"
-    )
+    mock_cookie_fetch.assert_called_once_with("https://example.com/paywalled", "/path/to/cookies.txt")

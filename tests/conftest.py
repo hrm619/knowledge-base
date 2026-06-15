@@ -73,17 +73,35 @@ def _seed_test_data(conn: sqlite3.Connection) -> None:
     conn.execute(
         "INSERT INTO content_item VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         (
-            "c1", "s1", "2026-01-01T00:00:00Z", "transcript",
-            "OC Tendency Effects on Fantasy", "winks", "2025-08-14",
-            SAMPLE_TEXT, len(SAMPLE_TEXT.split()), "{}", "success", None,
+            "c1",
+            "s1",
+            "2026-01-01T00:00:00Z",
+            "transcript",
+            "OC Tendency Effects on Fantasy",
+            "winks",
+            "2025-08-14",
+            SAMPLE_TEXT,
+            len(SAMPLE_TEXT.split()),
+            "{}",
+            "success",
+            None,
         ),
     )
     conn.execute(
         "INSERT INTO content_item VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         (
-            "c2", "s1", "2026-01-02T00:00:00Z", "transcript",
-            "Failed Ingestion", "winks", "2025-08-15",
-            "", 0, "{}", "failed", "transcription error",
+            "c2",
+            "s1",
+            "2026-01-02T00:00:00Z",
+            "transcript",
+            "Failed Ingestion",
+            "winks",
+            "2025-08-15",
+            "",
+            0,
+            "{}",
+            "failed",
+            "transcription error",
         ),
     )
     conn.commit()
@@ -123,9 +141,7 @@ def chroma_client():
 
 @pytest.fixture
 def chroma_collection(chroma_client):
-    return chroma_client.get_or_create_collection(
-        "test_domain", metadata={"hnsw:space": "cosine"}
-    )
+    return chroma_client.get_or_create_collection("test_domain", metadata={"hnsw:space": "cosine"})
 
 
 @pytest.fixture

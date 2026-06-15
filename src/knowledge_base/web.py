@@ -8,9 +8,7 @@ from urllib.request import Request, build_opener, HTTPCookieProcessor
 
 logger = logging.getLogger(__name__)
 
-_YOUTUBE_RE = re.compile(
-    r"^https?://(?:www\.)?(?:youtube\.com|youtu\.be)/", re.IGNORECASE
-)
+_YOUTUBE_RE = re.compile(r"^https?://(?:www\.)?(?:youtube\.com|youtu\.be)/", re.IGNORECASE)
 
 MIN_WORD_COUNT = 50
 
