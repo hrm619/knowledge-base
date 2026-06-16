@@ -2114,7 +2114,7 @@ wheels = [
 [[package]]
 name = "yt-transcriber"
 version = "0.1.0"
-source = { git = "https://github.com/hrm619/yt_transcriber.git#2744ab4d6cde92c7de2a90d14a86e2637d9a9321" }
+source = { git = "https://github.com/hrm619/yt_transcriber.git#f0c9694f6a48d544a3fb6063e68bbf7c79260a45" }
 dependencies = [
     { name = "openai" },
     { name = "python-dateutil" },
