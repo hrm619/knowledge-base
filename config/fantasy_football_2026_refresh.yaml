@@ -1,0 +1,854 @@
+# Fantasy football research corpus refresh
+# Curated as of 2026-07-19; designed for URL-normalized merge into article_sources.yaml.
+metadata:
+  generated_at: '2026-07-19'
+  season: 2026
+  source_corpus: article_sources.yaml
+  inferred_last_run_cutoff: '2026-04-06'
+  strict_refresh_start: '2026-04-07'
+  cutoff_basis: The newest publication date identifiable among records already in the attached corpus is 2026-04-06. The cutoff
+    is inferred because the existing URL records do not store published_at.
+  selection_policy:
+  - Include best-in-class, high-signal resources published after the inferred cutoff from source families represented in the
+    corpus.
+  - Backfill missing 2026 editions of recurring paid guides that appear as core 2025 files, even when the current landing
+    page is undated or predates the cutoff.
+  - Prefer post-draft or living rankings over superseded pre-draft boards; keep standalone scouting and methodology research
+    when it retains independent value.
+  - Retain paywalled and account-gated resources because the requester confirmed access.
+  merge_guidance:
+    target: domains.fantasy_football_2026.articles
+    dedupe_key: normalized URL
+    normalization:
+    - remove URL fragment and query string
+    - remove trailing slash except site root
+    note: The records preserve the original corpus fields and add source, author, date, access, format, resource-type, and
+      selection metadata.
+  counts:
+    total_resources: 37
+    source_families: 8
+    by_refresh_scope:
+      current_season_backfill: 3
+      post_cutoff: 34
+    by_trust_tier:
+      core: 32
+      supplementary: 5
+    by_source:
+      Draft Sharks: 7
+      Fantasy Points: 12
+      Late-Round Fantasy Football: 2
+      PFF: 3
+      Reception Perception: 5
+      Rookie Scouting Portfolio: 2
+      The Athletic: 1
+      Underdog Network: 5
+    by_resource_type:
+      article: 19
+      data_hub: 1
+      dataset_landing_page: 1
+      download_landing_page: 1
+      guide_landing_page: 1
+      interactive_guide: 2
+      living_guide_landing_page: 2
+      living_rankings_tool: 1
+      rankings: 8
+      subscriber_update: 1
+  reviewed_source_families:
+  - Fantasy Points
+  - Underdog Network
+  - Reception Perception
+  - Late-Round Fantasy Football
+  - Rookie Scouting Portfolio
+  - PFF
+  - Draft Sharks
+  - The Athletic
+domains:
+  fantasy_football_2026_refresh:
+    season: 2026
+    default_content_tag: preview
+    articles:
+    - url: https://mattwaldmanrsp.com/2026/03/31/the-2026-rsp-pre-draft-publications-is-ready-for-download/
+      source: Rookie Scouting Portfolio
+      analyst: waldman
+      author: Matt Waldman
+      trust_tier: core
+      title: The 2026 RSP Pre-Draft & Post-Draft Publications Are Ready for Download!
+      content_tag: draft
+      published_at: '2026-03-31'
+      resource_type: guide_landing_page
+      refresh_scope: current_season_backfill
+      access: paid_download
+      research_tags:
+      - rookies
+      - scouting
+      - rankings
+      - landing-spots
+      formats:
+      - dynasty
+      - redraft
+      selection_reason: Fills the missing 2026 edition of a core corpus source with the full pre-draft portfolio and its post-draft
+        fit, depth-chart, and ranking update.
+    - url: https://www.pff.com/news/draft-2026-pff-nfl-draft-guide
+      source: PFF
+      analyst: pff
+      author: PFF.com
+      trust_tier: core
+      title: 2026 PFF NFL Draft Guide
+      content_tag: draft
+      published_at: '2026-04-08'
+      resource_type: interactive_guide
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - rookies
+      - scouting
+      - grades
+      - measurables
+      - rankings
+      formats:
+      - dynasty
+      - redraft
+      selection_reason: Current edition of the PFF draft guide already represented in the corpus, combining multi-year grades,
+        measurables, positional rankings, and prospect analysis.
+    - url: https://www.nytimes.com/athletic/interactive/the-beast-2026/
+      source: The Athletic
+      analyst: brugler
+      author: Dane Brugler
+      trust_tier: core
+      title: 'NFL Draft 2026 ''The Beast'' Guide: Dane Brugler''s Definitive Scouting Reports and Player Rankings'
+      content_tag: draft
+      published_at: '2026-04-08'
+      resource_type: interactive_guide
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - rookies
+      - scouting
+      - rankings
+      - measurements
+      formats:
+      - dynasty
+      - redraft
+      selection_reason: Current 2026 edition of The Beast, replacing the 2025 guide in the corpus as the broad cross-position
+        scouting reference from this source.
+    - url: https://receptionperception.com/the-troubling-history-of-skewed-alignment-wide-receiver-prospects-in-reception-perception/
+      source: Reception Perception
+      analyst: harmon
+      author: Matt Harmon
+      trust_tier: core
+      title: The Troubling History of Skewed Alignment Wide Receiver Prospects in Reception Perception
+      content_tag: evergreen
+      published_at: '2026-04-14'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - wide-receivers
+      - alignment
+      - prospect-modeling
+      - historical-outcomes
+      formats:
+      - dynasty
+      - redraft
+      selection_reason: High-signal methodology work on how deployment and alignment can distort wide-receiver prospect evaluation.
+    - url: https://www.fantasypoints.com/nfl/articles/2026/ryan-heaths-rookie-rb-rankings
+      source: Fantasy Points
+      analyst: heath
+      author: Ryan Heath
+      trust_tier: core
+      title: Ryan Heath's 2026 Rookie RB Rankings
+      content_tag: draft
+      published_at: '2026-04-15'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - rookies
+      - running-backs
+      - rankings
+      - prospect-modeling
+      formats:
+      - dynasty
+      selection_reason: Completes Heath’s position-by-position 2026 rookie series with the missing running-back model and
+        rankings.
+      cookies: cookies/fantasypoints.txt
+    - url: https://receptionperception.com/how-do-prospects-who-dont-separate-in-reception-perception-perform-in-the-nfl/
+      source: Reception Perception
+      analyst: harmon
+      author: Matt Harmon
+      trust_tier: core
+      title: How Do Prospects Who Don't Separate in Reception Perception Perform in the NFL?
+      content_tag: evergreen
+      published_at: '2026-04-17'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - wide-receivers
+      - separation
+      - prospect-modeling
+      - historical-outcomes
+      formats:
+      - dynasty
+      - redraft
+      selection_reason: Tests a commonly misused receiver-evaluation signal against historical NFL outcomes rather than relying
+        on a single separation metric.
+    - url: https://receptionperception.com/2026-rookie-wr-roundup-mini-samples-on-cyrus-allen-reggie-virgil-kendrick-law-and-more/
+      source: Reception Perception
+      analyst: harmon
+      author: Matt Harmon
+      trust_tier: supplementary
+      title: '2026 Rookie WR Roundup: Mini-Samples on Cyrus Allen, Reggie Virgil, Kendrick Law and More'
+      content_tag: draft
+      published_at: '2026-04-23'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - wide-receivers
+      - rookies
+      - deep-prospects
+      - charting
+      formats:
+      - dynasty
+      selection_reason: Adds charting-based coverage of lower-profile receivers who are easy to miss in top-of-class rankings.
+    - url: https://receptionperception.com/matt-harmons-nfl-draft-prospect-wr-rankings-2021-2025-stacked/
+      source: Reception Perception
+      analyst: harmon
+      author: Matt Harmon
+      trust_tier: core
+      title: Matt Harmon's NFL Draft Prospect WR Rankings (2021-2026 Stacked)
+      content_tag: draft
+      published_at: '2026-04-23'
+      resource_type: rankings
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - wide-receivers
+      - rookies
+      - rankings
+      - cross-class-comparison
+      formats:
+      - dynasty
+      selection_reason: Places the 2026 receiver class on one cross-year scale, making prospect strength and tier comparisons
+        much easier.
+    - url: https://www.fantasypoints.com/nfl/articles/2026/heaths-nfl-draft-fantasy-takeaways
+      source: Fantasy Points
+      analyst: heath
+      author: Ryan Heath
+      trust_tier: core
+      title: Heath's 2026 NFL Draft Fantasy Takeaways
+      content_tag: draft
+      published_at: '2026-04-24'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - rookies
+      - landing-spots
+      - draft-capital
+      - fantasy-impact
+      formats:
+      - dynasty
+      - redraft
+      - best_ball
+      selection_reason: Immediate post-draft synthesis of capital, landing spots, and the fantasy implications of Heath’s
+        pre-draft modeling.
+      cookies: cookies/fantasypoints.txt
+    - url: https://underdognetwork.com/football/fantasy-rankings/fantasy-football-rankings-for-the-2026-nfl-draft-class
+      source: Underdog Network
+      analyst: winks
+      author: Hayden Winks
+      trust_tier: core
+      title: Fantasy Football Rankings for the 2026 NFL Draft Class
+      content_tag: draft
+      published_at: '2026-04-24'
+      resource_type: rankings
+      refresh_scope: post_cutoff
+      access: public
+      research_tags:
+      - rookies
+      - rankings
+      - landing-spots
+      - draft-capital
+      formats:
+      - best_ball
+      - dynasty
+      - redraft
+      selection_reason: Re-ranks the entire rookie class after draft capital and landing spots, with both rookie-season and
+        dynasty context.
+    - url: https://www.fantasypoints.com/nfl/articles/2026/ryan-heaths-dynasty-rookie-rankings
+      source: Fantasy Points
+      analyst: heath
+      author: Ryan Heath
+      trust_tier: core
+      title: Ryan Heath's 2026 Dynasty Rookie Rankings
+      content_tag: draft
+      published_at: '2026-04-26'
+      resource_type: rankings
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - rookies
+      - dynasty
+      - rankings
+      - superflex
+      formats:
+      - dynasty
+      selection_reason: Converts Heath’s position-level models and post-draft adjustments into one actionable dynasty rookie
+        board.
+      cookies: cookies/fantasypoints.txt
+    - url: https://www.fantasypoints.com/nfl/articles/2026/scott-barretts-dynasty-rookie-rankings
+      source: Fantasy Points
+      analyst: barrett
+      author: Scott Barrett
+      trust_tier: core
+      title: Scott Barrett's 2026 Dynasty Rookie Rankings
+      content_tag: draft
+      published_at: '2026-04-27'
+      resource_type: rankings
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - rookies
+      - dynasty
+      - rankings
+      - analytics
+      formats:
+      - dynasty
+      selection_reason: Adds Barrett’s independent analytical board, creating a valuable counterweight to Heath and the other
+        rookie guides.
+      cookies: cookies/fantasypoints.txt
+    - url: https://underdognetwork.com/football/analysis/the-biggest-fantasy-football-changes-for-veterans-post-nfl-draft
+      source: Underdog Network
+      analyst: winks
+      author: Hayden Winks
+      trust_tier: core
+      title: The Biggest Fantasy Football Changes for Veterans Post NFL Draft
+      content_tag: preview
+      published_at: '2026-04-27'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: public
+      research_tags:
+      - veterans
+      - depth-charts
+      - landing-spots
+      - stock-up-stock-down
+      formats:
+      - redraft
+      - best_ball
+      - dynasty
+      selection_reason: Captures the veteran winners and losers created by rookie additions, missed additions, trades, and
+        depth-chart openings.
+    - url: https://underdognetwork.com/football/fantasy-rankings/2026-fantasy-football-rankings
+      source: Underdog Network
+      analyst: winks
+      author: Hayden Winks
+      trust_tier: core
+      title: 2026 Fantasy Football Rankings - Post NFL Draft
+      content_tag: preview
+      published_at: '2026-04-28'
+      resource_type: rankings
+      refresh_scope: post_cutoff
+      access: public
+      research_tags:
+      - rankings
+      - post-draft
+      - adp
+      - fantasy-points-over-replacement
+      formats:
+      - best_ball
+      - redraft
+      selection_reason: The first full post-draft 2026 board from a core corpus analyst, tied directly to Underdog ADP and
+        replacement-value framing.
+    - url: https://www.draftsharks.com/article/rookie-guide
+      source: Draft Sharks
+      analyst: smola
+      author: Jared Smola
+      trust_tier: core
+      title: Draft Sharks 2026 Rookie Guide
+      content_tag: draft
+      published_at: '2026-04-29'
+      resource_type: download_landing_page
+      refresh_scope: post_cutoff
+      access: free_email_gated_download
+      research_tags:
+      - rookies
+      - rankings
+      - model-scores
+      - scouting
+      - comparables
+      formats:
+      - dynasty
+      - redraft
+      selection_reason: Current post-draft edition of the Draft Sharks rookie guide already represented in the corpus, with
+        rankings, model scores, metrics, and scouting reports.
+    - url: https://underdognetwork.com/football/analysis/hayden-winks-2025-fantasy-football-stats-and-charts
+      source: Underdog Network
+      analyst: winks
+      author: Hayden Winks
+      trust_tier: core
+      title: Hayden Winks' 2025 Fantasy Football Stats & Charts
+      content_tag: evergreen
+      published_at: '2026-04-29'
+      resource_type: data_hub
+      refresh_scope: post_cutoff
+      access: public
+      research_tags:
+      - data
+      - charts
+      - expected-points
+      - usage
+      - team-tendencies
+      formats:
+      - redraft
+      - best_ball
+      - dynasty
+      selection_reason: Exposes the underlying 2025 player and team data used to build Winks’ 2026 rankings and theses.
+    - url: https://www.draftsharks.com/article/2026-rookie-rankings
+      source: Draft Sharks
+      analyst: hallam
+      author: Shane Hallam
+      trust_tier: core
+      title: '2026 Dynasty Rookie Rankings: You''re About to Be Disappointed (Updated April 30)'
+      content_tag: draft
+      published_at: '2026-04-30'
+      resource_type: rankings
+      refresh_scope: post_cutoff
+      access: public_or_account
+      research_tags:
+      - rookies
+      - dynasty
+      - rankings
+      - rookie-model
+      formats:
+      - dynasty
+      selection_reason: A post-draft top-100 board that makes the class drop-offs and weak landing spots explicit rather than
+        flattening them into consensus ranks.
+    - url: https://www.draftsharks.com/article/dynasty-rookie-draft-pick-tiers
+      source: Draft Sharks
+      analyst: hallam
+      author: Shane Hallam
+      trust_tier: core
+      title: 'The 2026 Rookie Dynasty Tier List: Because Rankings Lie'
+      content_tag: draft
+      published_at: '2026-05-08'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: public_or_account
+      research_tags:
+      - rookies
+      - dynasty
+      - tiers
+      - trade-strategy
+      formats:
+      - dynasty
+      selection_reason: Turns the rookie board into actionable tier breaks for trading up, trading down, and valuing rookie
+        picks.
+    - url: https://www.fantasypoints.com/nfl/articles/2026/finding-the-next-jaxon-smith-njigba-playcaller-tendencies
+      source: Fantasy Points
+      analyst: heath
+      author: Ryan Heath
+      trust_tier: core
+      title: 'Finding the Next Jaxon Smith-Njigba: Playcaller Tendencies'
+      content_tag: evergreen
+      published_at: '2026-05-14'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - playcallers
+      - personnel-usage
+      - wide-receivers
+      - breakouts
+      formats:
+      - redraft
+      - best_ball
+      - dynasty
+      selection_reason: Links coordinator personnel tendencies to receiver breakout paths, a repeatable research edge rather
+        than a simple player list.
+      cookies: cookies/fantasypoints.txt
+    - url: https://www.fantasypoints.com/nfl/articles/2026/heaths-favorite-best-ball-values
+      source: Fantasy Points
+      analyst: heath
+      author: Ryan Heath
+      trust_tier: supplementary
+      title: Heath's Favorite 2026 Best Ball Values
+      content_tag: preview
+      published_at: '2026-05-26'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - best-ball
+      - adp
+      - values
+      - market
+      formats:
+      - best_ball
+      selection_reason: A useful timestamped market snapshot that translates the broader research into current Underdog and
+        DraftKings prices.
+      cookies: cookies/fantasypoints.txt
+    - url: https://receptionperception.com/matt-harmons-dynasty-rankings-tool/
+      source: Reception Perception
+      analyst: harmon
+      author: Matt Harmon
+      trust_tier: core
+      title: Matt Harmon's Dynasty Rankings Tool
+      content_tag: preview
+      published_at: '2026-06-03'
+      resource_type: living_rankings_tool
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - dynasty
+      - rankings
+      - living-tool
+      - wide-receivers
+      formats:
+      - dynasty
+      selection_reason: A current, maintainable dynasty ranking layer from the same charting source as the corpus rather than
+        a one-time static article.
+      update_cadence: living resource; revisit during the preseason
+    - url: https://www.fantasypoints.com/nfl/articles/2026/fantasy-football-qb-stats-what-matters
+      source: Fantasy Points
+      analyst: heath
+      author: Ryan Heath
+      trust_tier: core
+      title: '2026 Fantasy Football QB Stats: What Matters'
+      content_tag: evergreen
+      published_at: '2026-06-09'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - quarterbacks
+      - predictive-metrics
+      - correlation
+      - projections
+      formats:
+      - redraft
+      - best_ball
+      - dynasty
+      selection_reason: Separates descriptive quarterback stats from the metrics that are most useful for forecasting future
+        fantasy scoring.
+      cookies: cookies/fantasypoints.txt
+    - url: https://mattwaldmanrsp.com/2026/06/09/rsp-dynasty-rankings-projections-june-2026-update-is-now-available-for-paid-2026-subscribers/
+      source: Rookie Scouting Portfolio
+      analyst: waldman
+      author: Matt Waldman
+      trust_tier: core
+      title: 'RSP Dynasty Rankings & Projections: June 2026 Update'
+      content_tag: preview
+      published_at: '2026-06-09'
+      resource_type: subscriber_update
+      refresh_scope: post_cutoff
+      access: password_protected_subscription
+      research_tags:
+      - dynasty
+      - rankings
+      - projections
+      - rookies
+      - veterans
+      formats:
+      - dynasty
+      selection_reason: Adds Waldman’s current dynasty rankings and projections after the draft, complementing the scouting
+        portfolio with actionable NFL values.
+    - url: https://www.fantasypoints.com/nfl/articles/2026/5-small-samples-to-guide-fantasy-drafts
+      source: Fantasy Points
+      analyst: heath
+      author: Ryan Heath
+      trust_tier: core
+      title: 5 Small Samples to Guide 2026 Fantasy Drafts
+      content_tag: evergreen
+      published_at: '2026-06-11'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - small-samples
+      - predictive-analysis
+      - player-evaluation
+      - drafts
+      formats:
+      - redraft
+      - best_ball
+      selection_reason: A disciplined treatment of partial-season evidence that identifies when small samples should and should
+        not move 2026 projections.
+      cookies: cookies/fantasypoints.txt
+    - url: https://underdognetwork.com/football/best-ball-research/best-bowl-mania-downloadable-pick-by-pick-data-2025-2026
+      source: Underdog Network
+      analyst: underdog
+      author: Underdog Fantasy
+      trust_tier: core
+      title: Best Bowl Mania Downloadable Pick-by-Pick Data (2025-2026)
+      content_tag: evergreen
+      published_at: '2026-06-26'
+      resource_type: dataset_landing_page
+      refresh_scope: post_cutoff
+      access: public
+      research_tags:
+      - best-ball
+      - dataset
+      - pick-by-pick
+      - adp
+      - roster-construction
+      formats:
+      - best_ball
+      selection_reason: Provides raw pick-by-pick contest data for independent ADP, stacking, exposure, and roster-construction
+        research.
+    - url: https://www.draftsharks.com/article/things-i-learned-doing-fantasy-football-projections
+      source: Draft Sharks
+      analyst: smola
+      author: Jared Smola
+      trust_tier: core
+      title: 136 Things I Learned Doing 2026 Fantasy Football Projections
+      content_tag: preview
+      published_at: '2026-06-29'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: public_or_account
+      research_tags:
+      - projections
+      - team-research
+      - player-usage
+      - rates
+      formats:
+      - redraft
+      - best_ball
+      selection_reason: A dense projection-builder’s notebook that surfaces team and player assumptions normally hidden behind
+        final rankings.
+    - url: https://www.fantasypoints.com/nfl/articles/2026/fantasy-factors-understanding-route-depth
+      source: Fantasy Points
+      analyst: dhanani
+      author: Zain Dhanani
+      trust_tier: core
+      title: 'Fantasy Factors: Understanding Route Depth'
+      content_tag: evergreen
+      published_at: '2026-06-30'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - wide-receivers
+      - route-depth
+      - efficiency
+      - predictive-metrics
+      formats:
+      - redraft
+      - best_ball
+      - dynasty
+      selection_reason: Converts route-depth data into actionable player-evaluation takeaways and challenges simplistic air-yards
+        assumptions.
+      cookies: cookies/fantasypoints.txt
+    - url: https://www.pff.com/news/fantasy-football-rankings-top-300-ppr-big-board
+      source: PFF
+      analyst: jahnke
+      author: Nathan Jahnke
+      trust_tier: core
+      title: '2026 Fantasy Football Rankings: Top 300 PPR Big Board'
+      content_tag: preview
+      published_at: '2026-06-30'
+      resource_type: rankings
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - rankings
+      - ppr
+      - redraft
+      - big-board
+      formats:
+      - redraft
+      selection_reason: A broad post-draft, post-free-agency PPR baseline suitable for cross-checking the other analyst boards
+        in the corpus.
+    - url: https://www.draftsharks.com/article/fantasy-environment-score
+      source: Draft Sharks
+      analyst: smola
+      author: Jared Smola
+      trust_tier: core
+      title: 'Fantasy Environment Score: Ranking the NFL Offenses Built to Feed Fantasy Points'
+      content_tag: preview
+      published_at: '2026-07-07'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: public_or_account
+      research_tags:
+      - team-context
+      - betting-markets
+      - game-environment
+      - projections
+      formats:
+      - redraft
+      - best_ball
+      selection_reason: Combines market-implied scoring and game-environment inputs into an offense-level adjustment that
+        can break close player-ranking ties.
+    - url: https://www.fantasypoints.com/nfl/articles/2026/nfl-offensive-line-rankings
+      source: Fantasy Points
+      analyst: dibenedetto
+      author: Scott DiBenedetto
+      trust_tier: supplementary
+      title: 2026 NFL Offensive Line Rankings
+      content_tag: preview
+      published_at: '2026-07-07'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - offensive-lines
+      - team-context
+      - running-backs
+      - quarterbacks
+      formats:
+      - redraft
+      - best_ball
+      selection_reason: Adds a structured trench-quality input for adjusting rushing efficiency, protection, and offense-level
+        projections.
+      cookies: cookies/fantasypoints.txt
+    - url: https://www.draftsharks.com/article/fantasy-football-draft-strategy-guide
+      source: Draft Sharks
+      analyst: smola
+      author: Jared Smola
+      trust_tier: core
+      title: 'Fantasy Football Draft Guide: 12-Team PPR Draft Strategy'
+      content_tag: preview
+      published_at: '2026-07-09'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: public_or_account
+      research_tags:
+      - draft-strategy
+      - ppr
+      - roster-construction
+      - adp
+      formats:
+      - redraft
+      selection_reason: A full round-by-round PPR plan that joins player value, roster construction, positional scarcity,
+        and current ADP.
+    - url: https://www.fantasypoints.com/nfl/articles/2026/new-playcallers-fantasy-football-impact
+      source: Fantasy Points
+      analyst: heath
+      author: Ryan Heath
+      trust_tier: core
+      title: '2026 New Playcallers: Fantasy Football Impact'
+      content_tag: preview
+      published_at: '2026-07-09'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - playcallers
+      - coaching-changes
+      - scheme
+      - team-tendencies
+      formats:
+      - redraft
+      - best_ball
+      - dynasty
+      selection_reason: The mature preseason version of Heath’s playcaller research, translating coaching changes into team
+        and player projection adjustments.
+      cookies: cookies/fantasypoints.txt
+    - url: https://www.fantasypoints.com/nfl/articles/2026/gurus-guys-best-fantasy-football-picks
+      source: Fantasy Points
+      analyst: hansen
+      author: John Hansen
+      trust_tier: supplementary
+      title: 'Guru''s Guys 2026: Best Fantasy Football Picks'
+      content_tag: preview
+      published_at: '2026-07-10'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - player-targets
+      - redraft
+      - conviction-list
+      - values
+      formats:
+      - redraft
+      selection_reason: A concise conviction list from the site’s lead veteran analyst, useful after the model-heavy pieces
+        establish the baseline.
+      cookies: cookies/fantasypoints.txt
+    - url: https://www.pff.com/news/fantasy-football-2026-perfect-draft-strategy-round-by-round-for-12-team-leagues
+      source: PFF
+      analyst: jahnke
+      author: Nathan Jahnke
+      trust_tier: supplementary
+      title: 'Fantasy Football 2026: Perfect Draft Strategy, Round by Round for 12-Team Leagues'
+      content_tag: preview
+      published_at: '2026-07-13'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - draft-strategy
+      - ppr
+      - adp
+      - roster-construction
+      formats:
+      - redraft
+      selection_reason: A current-ADP round-by-round strategy piece that provides a clean tactical comparison with Draft Sharks’
+        plan.
+    - url: https://www.draftsharks.com/article/fantasy-football-tiers
+      source: Draft Sharks
+      analyst: smola
+      author: Jared Smola
+      trust_tier: core
+      title: '2026 Fantasy Football Tiers: Maximize Value With Every Pick'
+      content_tag: preview
+      published_at: '2026-07-17'
+      resource_type: rankings
+      refresh_scope: post_cutoff
+      access: public_or_account
+      research_tags:
+      - tiers
+      - rankings
+      - value-cliffs
+      - drafts
+      formats:
+      - redraft
+      selection_reason: The newest high-value update in the reviewed set, exposing positional cliffs and value pockets that
+        flat rankings obscure.
+    - url: https://lateround.com/fantasy-football-draft-guide/
+      source: Late-Round Fantasy Football
+      analyst: jj
+      author: JJ Zachariason
+      trust_tier: core
+      title: 2026 Late-Round Fantasy Football Draft Guide
+      content_tag: preview
+      published_at: null
+      resource_type: living_guide_landing_page
+      refresh_scope: current_season_backfill
+      access: paid_download
+      research_tags:
+      - draft-strategy
+      - rankings
+      - breakouts
+      - historical-trends
+      - league-settings
+      formats:
+      - redraft
+      selection_reason: A living 2026 preseason guide from a core corpus analyst, with weekly updates through the end of August
+        rather than a static early-summer snapshot.
+      update_cadence: weekly through the end of August 2026
+    - url: https://lateround.com/prospect-guide/
+      source: Late-Round Fantasy Football
+      analyst: jj
+      author: JJ Zachariason
+      trust_tier: core
+      title: 2026 Late-Round Prospect Guide
+      content_tag: draft
+      published_at: null
+      resource_type: living_guide_landing_page
+      refresh_scope: current_season_backfill
+      access: paid_download
+      research_tags:
+      - rookies
+      - prospect-modeling
+      - rankings
+      - comparables
+      - predictive-indicators
+      formats:
+      - dynasty
+      selection_reason: Fills the missing 2026 edition of a core corpus guide with profiles, rookie rankings, model outputs,
+        comparables, and predictive indicators.
