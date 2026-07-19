@@ -1,599 +1,1146 @@
-# adding urls for ingestion
-
 domains:
   fantasy_football_2024:
     season: 2024
     default_content_tag: preview
     articles:
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-1-recap-fantasy-usage-model-2024"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 1 Recap: Fantasy Usage Model 2024"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-2-recap-fantasy-usage-model-2024"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 2 Recap: Fantasy Usage Model 2024"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-3-recap-fantasy-usage-model-2024"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 3 Recap: Fantasy Usage Model 2024"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-4-recap-fantasy-usage-model-2024"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 4 Recap: Fantasy Usage Model 2024"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-5-recap-fantasy-usage-model-2024"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 5 Recap: Fantasy Usage Model 2024"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-6-recap-fantasy-usage-model-2024"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 6 Recap: Fantasy Usage Model 2024"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-7-recap-fantasy-usage-model-2024"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 7 Recap: Fantasy Usage Model 2024"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-8-recap-fantasy-usage-model-2024"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 8 Recap: Fantasy Usage Model 2024"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-9-recap-fantasy-usage-model-2024"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 9 Recap: Fantasy Usage Model 2024"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-10-recap-fantasy-usage-model-2024"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 10 Recap: Fantasy Usage Model 2024"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-11-recap-fantasy-usage-model-2024"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 11 Recap: Fantasy Usage Model 2024"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-12-recap-fantasy-usage-model-2024"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 12 Recap: Fantasy Usage Model 2024"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-13-recap-fantasy-usage-model-2024"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 13 Recap: Fantasy Usage Model 2024"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-14-recap-fantasy-usage-model-2024"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 14 Recap: Fantasy Usage Model 2024"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-15-recap-fantasy-usage-model-2024"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 15 Recap: Fantasy Usage Model 2024"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-16-recap-fantasy-usage-model-2024"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 16 Recap: Fantasy Usage Model 2024"
-        content_tag: recap
-      - url: "https://www.fantasypoints.com/nfl/articles/2024/anatomy-of-a-league-winner#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Anatomy of a League Winner"
-        content_tag: evergreen
-      - url: "https://www.fantasypoints.com/nfl/articles/2024/new-playcallers-fantasy-impact"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "New Playcallers Fantasy Impact"
-        content_tag: preview
-      - url: "https://www.fantasypoints.com/nfl/articles/2024/scott-barretts-fantasy-draft-guide#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Scott Barrett's Fantasy Draft Guide 2024"
-        content_tag: preview
+    - url: https://underdognetwork.com/football/analysis/nfl-week-1-recap-fantasy-usage-model-2024
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 1 Recap: Fantasy Usage Model 2024'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-2-recap-fantasy-usage-model-2024
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 2 Recap: Fantasy Usage Model 2024'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-3-recap-fantasy-usage-model-2024
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 3 Recap: Fantasy Usage Model 2024'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-4-recap-fantasy-usage-model-2024
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 4 Recap: Fantasy Usage Model 2024'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-5-recap-fantasy-usage-model-2024
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 5 Recap: Fantasy Usage Model 2024'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-6-recap-fantasy-usage-model-2024
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 6 Recap: Fantasy Usage Model 2024'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-7-recap-fantasy-usage-model-2024
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 7 Recap: Fantasy Usage Model 2024'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-8-recap-fantasy-usage-model-2024
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 8 Recap: Fantasy Usage Model 2024'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-9-recap-fantasy-usage-model-2024
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 9 Recap: Fantasy Usage Model 2024'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-10-recap-fantasy-usage-model-2024
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 10 Recap: Fantasy Usage Model 2024'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-11-recap-fantasy-usage-model-2024
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 11 Recap: Fantasy Usage Model 2024'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-12-recap-fantasy-usage-model-2024
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 12 Recap: Fantasy Usage Model 2024'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-13-recap-fantasy-usage-model-2024
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 13 Recap: Fantasy Usage Model 2024'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-14-recap-fantasy-usage-model-2024
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 14 Recap: Fantasy Usage Model 2024'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-15-recap-fantasy-usage-model-2024
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 15 Recap: Fantasy Usage Model 2024'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-16-recap-fantasy-usage-model-2024
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 16 Recap: Fantasy Usage Model 2024'
+      content_tag: recap
+    - url: https://www.fantasypoints.com/nfl/articles/2024/anatomy-of-a-league-winner#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: Anatomy of a League Winner
+      content_tag: evergreen
+    - url: https://www.fantasypoints.com/nfl/articles/2024/new-playcallers-fantasy-impact
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: New Playcallers Fantasy Impact
+      content_tag: preview
+    - url: https://www.fantasypoints.com/nfl/articles/2024/scott-barretts-fantasy-draft-guide#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: Scott Barrett's Fantasy Draft Guide 2024
+      content_tag: preview
   fantasy_football_2025:
     season: 2025
     default_content_tag: preview
     files:
-      - path: "/Users/henrymarsh/Documents/quant-edge/fantasy-data/baseline-data/RPsummary_Success_Alignment_Outcomes_Final.pdf"
-        analyst: harmon
-        trust_tier: supplementary
-        title: "RP Analysis: Success Rates vs Coverage and Alignment on Statistical Production"
-        content_tag: evergreen
-        published_at: "2022-07-01"
-      - path: "/Users/henrymarsh/Documents/quant-edge/fantasy-data/baseline-data/LateRoundProspectGuidePreDraft2025.pdf"
-        analyst: jj
-        trust_tier: core
-        title: "Late Round Prospect Guide 2025 (Pre-Draft)"
-        content_tag: draft
-      - path: "/Users/henrymarsh/Documents/quant-edge/fantasy-data/baseline-data/LateRoundProspectGuide2025_V2.pdf"
-        analyst: jj
-        trust_tier: core
-        title: "Late Round Prospect Guide 2025 V2 (Post-Draft)"
-        content_tag: draft
-      - path: "/Users/henrymarsh/Documents/quant-edge/fantasy-data/baseline-data/2025_Rookie_Scouting_Portfolio.pdf"
-        analyst: waldman
-        trust_tier: core
-        title: "2025 Rookie Scouting Portfolio (Pre-Draft)"
-        content_tag: draft
-      - path: "/Users/henrymarsh/Documents/quant-edge/fantasy-data/baseline-data/2025_Post-Draft_RSP.pdf"
-        analyst: waldman
-        trust_tier: core
-        title: "2025 Rookie Scouting Portfolio Post-Draft Analysis"
-        content_tag: draft
-      - path: "/Users/henrymarsh/Documents/quant-edge/fantasy-data/baseline-data/2025 UPDATED  PFF DRAFT GUIDE.pdf"
-        analyst: pff
-        trust_tier: core
-        title: "PFF 2025 NFL Draft Guide"
-        content_tag: draft
-      - path: "/Users/henrymarsh/Documents/quant-edge/fantasy-data/baseline-data/DS-Rookie-Guide-0425.pdf"
-        analyst: ds
-        trust_tier: core
-        title: "DraftSharks 2025 Rookie Prospect Guide (Pre-Draft)"
-        content_tag: draft
-      - path: "/Users/henrymarsh/Documents/quant-edge/fantasy-data/baseline-data/DSRookieGuide-MayUpdate.pdf"
-        analyst: ds
-        trust_tier: core
-        title: "DraftSharks 2025 Rookie Prospect Guide (Post-Draft)"
-        content_tag: draft
-      - path: "/Users/henrymarsh/Documents/quant-edge/fantasy-data/baseline-data/2025-Beast-v02.pdf"
-        analyst: brugler
-        trust_tier: core
-        title: "The Beast: 2025 NFL Draft Guide"
-        content_tag: draft
+    - path: /Users/henrymarsh/Documents/quant-edge/fantasy-data/baseline-data/RPsummary_Success_Alignment_Outcomes_Final.pdf
+      analyst: harmon
+      trust_tier: supplementary
+      title: 'RP Analysis: Success Rates vs Coverage and Alignment on Statistical Production'
+      content_tag: evergreen
+      published_at: '2022-07-01'
+    - path: /Users/henrymarsh/Documents/quant-edge/fantasy-data/baseline-data/LateRoundProspectGuidePreDraft2025.pdf
+      analyst: jj
+      trust_tier: core
+      title: Late Round Prospect Guide 2025 (Pre-Draft)
+      content_tag: draft
+    - path: /Users/henrymarsh/Documents/quant-edge/fantasy-data/baseline-data/LateRoundProspectGuide2025_V2.pdf
+      analyst: jj
+      trust_tier: core
+      title: Late Round Prospect Guide 2025 V2 (Post-Draft)
+      content_tag: draft
+    - path: /Users/henrymarsh/Documents/quant-edge/fantasy-data/baseline-data/2025_Rookie_Scouting_Portfolio.pdf
+      analyst: waldman
+      trust_tier: core
+      title: 2025 Rookie Scouting Portfolio (Pre-Draft)
+      content_tag: draft
+    - path: /Users/henrymarsh/Documents/quant-edge/fantasy-data/baseline-data/2025_Post-Draft_RSP.pdf
+      analyst: waldman
+      trust_tier: core
+      title: 2025 Rookie Scouting Portfolio Post-Draft Analysis
+      content_tag: draft
+    - path: /Users/henrymarsh/Documents/quant-edge/fantasy-data/baseline-data/2025 UPDATED  PFF DRAFT GUIDE.pdf
+      analyst: pff
+      trust_tier: core
+      title: PFF 2025 NFL Draft Guide
+      content_tag: draft
+    - path: /Users/henrymarsh/Documents/quant-edge/fantasy-data/baseline-data/DS-Rookie-Guide-0425.pdf
+      analyst: ds
+      trust_tier: core
+      title: DraftSharks 2025 Rookie Prospect Guide (Pre-Draft)
+      content_tag: draft
+    - path: /Users/henrymarsh/Documents/quant-edge/fantasy-data/baseline-data/DSRookieGuide-MayUpdate.pdf
+      analyst: ds
+      trust_tier: core
+      title: DraftSharks 2025 Rookie Prospect Guide (Post-Draft)
+      content_tag: draft
+    - path: /Users/henrymarsh/Documents/quant-edge/fantasy-data/baseline-data/2025-Beast-v02.pdf
+      analyst: brugler
+      trust_tier: core
+      title: 'The Beast: 2025 NFL Draft Guide'
+      content_tag: draft
     articles:
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/anatomy-of-a-league-winner"
-        analyst: heath
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Anatomy of a League Winner"
-        content_tag: evergreen
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/statistically-significant-first-downs-per-rr"
-        analyst: heath
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Statistically Significant: First Downs per Route Run"
-        content_tag: evergreen
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/statistically-significant-rushing-scheme-fits"
-        analyst: heath
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Statistically Significant: Rushing Scheme Fits"
-        content_tag: evergreen
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/statistically-significant-scrambles-and-qb-runs#/"
-        analyst: heath
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Statistically Significant: Scrambles and QB Runs"
-        content_tag: evergreen
-      - url: "https://www.fantasypoints.com/nfl/articles/2024/statistically-significant-weighted-opportunity"
-        analyst: heath
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Statistically Significant: Weighted Opportunity"
-        content_tag: evergreen
-      - url: "https://www.fantasypoints.com/nfl/articles/2024/statistically-significant-fantasy-points-per-dropback#/"
-        analyst: heath
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Statistically Significant: Fantasy Points per Dropback"
-        content_tag: evergreen
-      - url: "https://www.fantasypoints.com/nfl/articles/2024/free-agency-a-fantasy-football-scam"
-        analyst: heath
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Free Agency: A Fantasy Football Scam"
-        content_tag: evergreen
-      - url: "https://www.fantasypoints.com/nfl/articles/2024/statistically-significant-yards-per-route-run#/"
-        analyst: heath
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Statistically Significant: Yards per Route Run"
-        content_tag: evergreen
-      - url: "https://www.fantasypoints.com/nfl/articles/2024/statistically-significant-first-downs-per-route-run#/"
-        analyst: heath
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Statistically Significant: First Downs per Route Run"
-        content_tag: evergreen
-      - url: "https://www.fantasypoints.com/nfl/articles/2024/statistically-significant-catchable-targets#/"
-        analyst: heath
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Statistically Significant: Catchable Targets"
-        content_tag: evergreen
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/why-coverage-matchups-matter-in-fantasy#/"
-        analyst: heath
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Why Coverage Matchups Matter in Fantasy"
-        content_tag: evergreen
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/ryan-heaths-fantasy-football-takeaways#/"
-        analyst: heath
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Ryan Heath's Fantasy Football Takeaways"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/fantasy-rankings/i-debated-the-top-30-players-in-fantasy-football"
-        analyst: winks
-        trust_tier: core
-        title: "I Debated the Top 30 Players in Fantasy Football"
-        content_tag: preview
-      - url: "https://underdognetwork.com/football/analysis/2025-nfl-awards"
-        analyst: winks
-        trust_tier: core
-        title: "2025 NFL Awards"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/2025-fantasy-football-awards"
-        analyst: winks
-        trust_tier: core
-        title: "2025 Fantasy Football Awards"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-14-recap-fantasy-football-usage-model"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 14 Recap: Fantasy Football Usage Model 2025"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-13-recap-fantasy-football-usage-model-2025"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 13 Recap: Fantasy Football Usage Model 2025"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-10-recap-fantasy-football-usage-model-2025"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 10 Recap: Fantasy Football Usage Model 2025"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-9-recap-fantasy-football-usage-model"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 9 Recap: Fantasy Football Usage Model 2025"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-6-recap-fantasy-football-usage-model-2025"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 6 Recap: Fantasy Football Usage Model 2025"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-5-recap-fantasy-football-usage-model-2025"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 5 Recap: Fantasy Football Usage Model 2025"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-3-recap-fantasy-football-usage-model"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 3 Recap: Fantasy Football Usage Model 2025"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/nfl-week-1-recap-fantasy-football-usage-model"
-        analyst: winks
-        trust_tier: core
-        title: "NFL Week 1 Recap: Fantasy Football Usage Model 2025"
-        content_tag: recap
-      - url: "https://underdognetwork.com/football/analysis/the-final-predictions-for-the-2025-fantasy-football-season"
-        analyst: winks
-        trust_tier: core
-        title: "The Final Predictions for the 2025 Fantasy Football Season"
-        content_tag: preview
-      - url: "https://underdognetwork.com/football/analysis/the-best-picks-in-2025-fantasy-football-drafts"
-        analyst: winks
-        trust_tier: core
-        title: "The Best Picks in 2025 Fantasy Football Drafts"
-        content_tag: preview
-      - url: "https://underdognetwork.com/football/analysis/2025-offensive-line-notes-for-fantasy-football-cheat-code"
-        analyst: winks
-        trust_tier: core
-        title: "2025 Offensive Line Notes for Fantasy Football"
-        content_tag: preview
-      - url: "https://underdognetwork.com/football/analysis/2025-nfl-qb-rankings-stats-vs-film"
-        analyst: winks
-        trust_tier: core
-        title: "2025 NFL QB Rankings: Stats vs Film"
-        content_tag: preview
-      - url: "https://underdognetwork.com/football/analysis/the-deepest-fantasy-football-sleepers-of-2025"
-        analyst: winks
-        trust_tier: core
-        title: "The Deepest Fantasy Football Sleepers of 2025"
-        content_tag: preview
-      - url: "https://underdognetwork.com/football/analysis/2025-fantasy-football-regression-candidates-per-math"
-        analyst: winks
-        trust_tier: core
-        title: "2025 Fantasy Football Regression Candidates Per Math"
-        content_tag: preview
-      - url: "https://underdognetwork.com/football/fantasy-rankings/week-1-fantasy-football-rankings-the-blueprint-2025"
-        analyst: winks
-        trust_tier: core
-        title: "Week 1 Fantasy Football Rankings: The Blueprint 2025"
-        content_tag: weekly
-      - url: "https://underdognetwork.com/football/fantasy-rankings/week-2-fantasy-football-rankings-the-blueprint-2025"
-        analyst: winks
-        trust_tier: core
-        title: "Week 2 Fantasy Football Rankings: The Blueprint 2025"
-        content_tag: weekly
-      - url: "https://underdognetwork.com/football/fantasy-rankings/week-3-fantasy-football-rankings-the-blueprint-2025"
-        analyst: winks
-        trust_tier: core
-        title: "Week 3 Fantasy Football Rankings: The Blueprint 2025"
-        content_tag: weekly
-      - url: "https://underdognetwork.com/football/fantasy-rankings/week-4-fantasy-football-rankings-the-blueprint-2025"
-        analyst: winks
-        trust_tier: core
-        title: "Week 4 Fantasy Football Rankings: The Blueprint 2025"
-        content_tag: weekly
-      - url: "https://underdognetwork.com/football/fantasy-rankings/week-5-fantasy-football-rankings-the-blueprint-2025"
-        analyst: winks
-        trust_tier: core
-        title: "Week 5 Fantasy Football Rankings: The Blueprint 2025"
-        content_tag: weekly
-      - url: "https://underdognetwork.com/football/fantasy-rankings/week-6-fantasy-football-rankings-the-blueprint-2025"
-        analyst: winks
-        trust_tier: core
-        title: "Week 6 Fantasy Football Rankings: The Blueprint 2025"
-        content_tag: weekly
-      - url: "https://underdognetwork.com/football/fantasy-rankings/week-7-fantasy-football-rankings-the-blueprint-2025"
-        analyst: winks
-        trust_tier: core
-        title: "Week 7 Fantasy Football Rankings: The Blueprint 2025"
-        content_tag: weekly
-      - url: "https://underdognetwork.com/football/fantasy-rankings/week-8-fantasy-football-rankings-the-blueprint-2025"
-        analyst: winks
-        trust_tier: core
-        title: "Week 8 Fantasy Football Rankings: The Blueprint 2025"
-        content_tag: weekly
-      - url: "https://underdognetwork.com/football/fantasy-rankings/week-9-fantasy-football-rankings-the-blueprint-2025"
-        analyst: winks
-        trust_tier: core
-        title: "Week 9 Fantasy Football Rankings: The Blueprint 2025"
-        content_tag: weekly
-      - url: "https://underdognetwork.com/football/fantasy-rankings/week-10-fantasy-football-rankings-the-blueprint-2025"
-        analyst: winks
-        trust_tier: core
-        title: "Week 10 Fantasy Football Rankings: The Blueprint 2025"
-        content_tag: weekly
-      - url: "https://underdognetwork.com/football/fantasy-rankings/week-11-fantasy-football-rankings-the-blueprint-2025"
-        analyst: winks
-        trust_tier: core
-        title: "Week 11 Fantasy Football Rankings: The Blueprint 2025"
-        content_tag: weekly
-      - url: "https://underdognetwork.com/football/fantasy-rankings/week-12-fantasy-football-rankings-the-blueprint-2025"
-        analyst: winks
-        trust_tier: core
-        title: "Week 12 Fantasy Football Rankings: The Blueprint 2025"
-        content_tag: weekly
-      - url: "https://underdognetwork.com/football/fantasy-rankings/week-13-fantasy-football-rankings-the-blueprint-2025"
-        analyst: winks
-        trust_tier: core
-        title: "Week 13 Fantasy Football Rankings: The Blueprint 2025"
-        content_tag: weekly
-      - url: "https://underdognetwork.com/football/fantasy-rankings/week-14-fantasy-football-rankings-the-blueprint-2025"
-        analyst: winks
-        trust_tier: core
-        title: "Week 14 Fantasy Football Rankings: The Blueprint 2025"
-        content_tag: weekly
-      - url: "https://underdognetwork.com/football/fantasy-rankings/week-15-fantasy-football-rankings-the-blueprint-2025"
-        analyst: winks
-        trust_tier: core
-        title: "Week 15 Fantasy Football Rankings: The Blueprint 2025"
-        content_tag: weekly
-      - url: "https://underdognetwork.com/football/fantasy-rankings/week-16-fantasy-football-rankings-the-blueprint-2025"
-        analyst: winks
-        trust_tier: core
-        title: "Week 16 Fantasy Football Rankings: The Blueprint 2025"
-        content_tag: weekly
-      - url: "https://underdognetwork.com/football/fantasy-rankings/week-17-fantasy-football-rankings-the-blueprint-2025"
-        analyst: winks
-        trust_tier: core
-        title: "Week 17 Fantasy Football Rankings: The Blueprint 2025"
-        content_tag: weekly
-      - url: "https://underdognetwork.com/football/best-ball-research/dont-be-dumb-when-you-draft-a-zero-rb-team-in-2025"
-        analyst: winks
-        trust_tier: core
-        title: "Don't Be Dumb When You Draft a Zero RB Team in 2025"
-        content_tag: preview
-      - url: "https://underdognetwork.com/football/best-ball-research/2025-fantasy-football-player-projections-26-things-to-know"
-        analyst: winks
-        trust_tier: core
-        title: "2025 Fantasy Football Player Projections: 26 Things to Know"
-        content_tag: preview
-      - url: "https://underdognetwork.com/football/best-ball-research/the-eliminator-2025-pick-by-pick-data"
-        analyst: winks
-        trust_tier: core
-        title: "The Eliminator 2025: Pick by Pick Data"
-        content_tag: preview
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/scott-barretts-fantasy-draft-guide#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Scott Barrett's Fantasy Draft Guide 2025"
-        content_tag: preview
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/fantasy-strength-of-schedule-wrs#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Fantasy Strength of Schedule: WRs"
-        content_tag: preview
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/fantasy-strength-of-schedule-rbs#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Fantasy Strength of Schedule: RBs"
-        content_tag: preview
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/barretts-nfl-rookie-dynasty-rankings#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Barrett's NFL Rookie Dynasty Rankings"
-        content_tag: draft
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/scott-barretts-rookie-rb-dynasty-rankings#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Scott Barrett's Rookie RB Dynasty Rankings"
-        content_tag: draft
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/scott-barretts-rookie-wr-dynasty-rankings#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Scott Barrett's Rookie WR Dynasty Rankings"
-        content_tag: draft
-      - url: "https://www.fantasypoints.com/nfl/articles/2026/whitefields-nfl-mock-draft-30"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Whitefield's NFL Mock Draft 3.0"
-        content_tag: draft
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/scott-barretts-analytics-darlings-tes#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Scott Barrett's Analytics Darlings: TEs"
-        content_tag: preview
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-17#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "The Everything Report: Week 17"
-        content_tag: weekly
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-16#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "The Everything Report: Week 16"
-        content_tag: weekly
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-15#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "The Everything Report: Week 15"
-        content_tag: weekly
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-14#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "The Everything Report: Week 14"
-        content_tag: weekly
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-13#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "The Everything Report: Week 13"
-        content_tag: weekly
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-12#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "The Everything Report: Week 12"
-        content_tag: weekly
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-11#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "The Everything Report: Week 11"
-        content_tag: weekly
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-10#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "The Everything Report: Week 10"
-        content_tag: weekly
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-9#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "The Everything Report: Week 9"
-        content_tag: weekly
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-8#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "The Everything Report: Week 8"
-        content_tag: weekly
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-7#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "The Everything Report: Week 7"
-        content_tag: weekly
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-6#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "The Everything Report: Week 6"
-        content_tag: weekly
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-5#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "The Everything Report: Week 5"
-        content_tag: weekly
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-4#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "The Everything Report: Week 4"
-        content_tag: weekly
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-3#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "The Everything Report: Week 3"
-        content_tag: weekly
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-2#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "The Everything Report: Week 2"
-        content_tag: weekly
-      - url: "https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-1#/"
-        analyst: barrett
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "The Everything Report: Week 1"
-        content_tag: weekly
+    - url: https://www.fantasypoints.com/nfl/articles/2025/anatomy-of-a-league-winner
+      analyst: heath
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: Anatomy of a League Winner
+      content_tag: evergreen
+    - url: https://www.fantasypoints.com/nfl/articles/2025/statistically-significant-first-downs-per-rr
+      analyst: heath
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'Statistically Significant: First Downs per Route Run'
+      content_tag: evergreen
+    - url: https://www.fantasypoints.com/nfl/articles/2025/statistically-significant-rushing-scheme-fits
+      analyst: heath
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'Statistically Significant: Rushing Scheme Fits'
+      content_tag: evergreen
+    - url: https://www.fantasypoints.com/nfl/articles/2025/statistically-significant-scrambles-and-qb-runs#/
+      analyst: heath
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'Statistically Significant: Scrambles and QB Runs'
+      content_tag: evergreen
+    - url: https://www.fantasypoints.com/nfl/articles/2024/statistically-significant-weighted-opportunity
+      analyst: heath
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'Statistically Significant: Weighted Opportunity'
+      content_tag: evergreen
+    - url: https://www.fantasypoints.com/nfl/articles/2024/statistically-significant-fantasy-points-per-dropback#/
+      analyst: heath
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'Statistically Significant: Fantasy Points per Dropback'
+      content_tag: evergreen
+    - url: https://www.fantasypoints.com/nfl/articles/2024/free-agency-a-fantasy-football-scam
+      analyst: heath
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'Free Agency: A Fantasy Football Scam'
+      content_tag: evergreen
+    - url: https://www.fantasypoints.com/nfl/articles/2024/statistically-significant-yards-per-route-run#/
+      analyst: heath
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'Statistically Significant: Yards per Route Run'
+      content_tag: evergreen
+    - url: https://www.fantasypoints.com/nfl/articles/2024/statistically-significant-first-downs-per-route-run#/
+      analyst: heath
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'Statistically Significant: First Downs per Route Run'
+      content_tag: evergreen
+    - url: https://www.fantasypoints.com/nfl/articles/2024/statistically-significant-catchable-targets#/
+      analyst: heath
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'Statistically Significant: Catchable Targets'
+      content_tag: evergreen
+    - url: https://www.fantasypoints.com/nfl/articles/2025/why-coverage-matchups-matter-in-fantasy#/
+      analyst: heath
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: Why Coverage Matchups Matter in Fantasy
+      content_tag: evergreen
+    - url: https://www.fantasypoints.com/nfl/articles/2025/ryan-heaths-fantasy-football-takeaways#/
+      analyst: heath
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: Ryan Heath's Fantasy Football Takeaways
+      content_tag: recap
+    - url: https://underdognetwork.com/football/fantasy-rankings/i-debated-the-top-30-players-in-fantasy-football
+      analyst: winks
+      trust_tier: core
+      title: I Debated the Top 30 Players in Fantasy Football
+      content_tag: preview
+    - url: https://underdognetwork.com/football/analysis/2025-nfl-awards
+      analyst: winks
+      trust_tier: core
+      title: 2025 NFL Awards
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/2025-fantasy-football-awards
+      analyst: winks
+      trust_tier: core
+      title: 2025 Fantasy Football Awards
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-14-recap-fantasy-football-usage-model
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 14 Recap: Fantasy Football Usage Model 2025'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-13-recap-fantasy-football-usage-model-2025
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 13 Recap: Fantasy Football Usage Model 2025'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-10-recap-fantasy-football-usage-model-2025
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 10 Recap: Fantasy Football Usage Model 2025'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-9-recap-fantasy-football-usage-model
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 9 Recap: Fantasy Football Usage Model 2025'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-6-recap-fantasy-football-usage-model-2025
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 6 Recap: Fantasy Football Usage Model 2025'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-5-recap-fantasy-football-usage-model-2025
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 5 Recap: Fantasy Football Usage Model 2025'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-3-recap-fantasy-football-usage-model
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 3 Recap: Fantasy Football Usage Model 2025'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/nfl-week-1-recap-fantasy-football-usage-model
+      analyst: winks
+      trust_tier: core
+      title: 'NFL Week 1 Recap: Fantasy Football Usage Model 2025'
+      content_tag: recap
+    - url: https://underdognetwork.com/football/analysis/the-final-predictions-for-the-2025-fantasy-football-season
+      analyst: winks
+      trust_tier: core
+      title: The Final Predictions for the 2025 Fantasy Football Season
+      content_tag: preview
+    - url: https://underdognetwork.com/football/analysis/the-best-picks-in-2025-fantasy-football-drafts
+      analyst: winks
+      trust_tier: core
+      title: The Best Picks in 2025 Fantasy Football Drafts
+      content_tag: preview
+    - url: https://underdognetwork.com/football/analysis/2025-offensive-line-notes-for-fantasy-football-cheat-code
+      analyst: winks
+      trust_tier: core
+      title: 2025 Offensive Line Notes for Fantasy Football
+      content_tag: preview
+    - url: https://underdognetwork.com/football/analysis/2025-nfl-qb-rankings-stats-vs-film
+      analyst: winks
+      trust_tier: core
+      title: '2025 NFL QB Rankings: Stats vs Film'
+      content_tag: preview
+    - url: https://underdognetwork.com/football/analysis/the-deepest-fantasy-football-sleepers-of-2025
+      analyst: winks
+      trust_tier: core
+      title: The Deepest Fantasy Football Sleepers of 2025
+      content_tag: preview
+    - url: https://underdognetwork.com/football/analysis/2025-fantasy-football-regression-candidates-per-math
+      analyst: winks
+      trust_tier: core
+      title: 2025 Fantasy Football Regression Candidates Per Math
+      content_tag: preview
+    - url: https://underdognetwork.com/football/fantasy-rankings/week-1-fantasy-football-rankings-the-blueprint-2025
+      analyst: winks
+      trust_tier: core
+      title: 'Week 1 Fantasy Football Rankings: The Blueprint 2025'
+      content_tag: weekly
+    - url: https://underdognetwork.com/football/fantasy-rankings/week-2-fantasy-football-rankings-the-blueprint-2025
+      analyst: winks
+      trust_tier: core
+      title: 'Week 2 Fantasy Football Rankings: The Blueprint 2025'
+      content_tag: weekly
+    - url: https://underdognetwork.com/football/fantasy-rankings/week-3-fantasy-football-rankings-the-blueprint-2025
+      analyst: winks
+      trust_tier: core
+      title: 'Week 3 Fantasy Football Rankings: The Blueprint 2025'
+      content_tag: weekly
+    - url: https://underdognetwork.com/football/fantasy-rankings/week-4-fantasy-football-rankings-the-blueprint-2025
+      analyst: winks
+      trust_tier: core
+      title: 'Week 4 Fantasy Football Rankings: The Blueprint 2025'
+      content_tag: weekly
+    - url: https://underdognetwork.com/football/fantasy-rankings/week-5-fantasy-football-rankings-the-blueprint-2025
+      analyst: winks
+      trust_tier: core
+      title: 'Week 5 Fantasy Football Rankings: The Blueprint 2025'
+      content_tag: weekly
+    - url: https://underdognetwork.com/football/fantasy-rankings/week-6-fantasy-football-rankings-the-blueprint-2025
+      analyst: winks
+      trust_tier: core
+      title: 'Week 6 Fantasy Football Rankings: The Blueprint 2025'
+      content_tag: weekly
+    - url: https://underdognetwork.com/football/fantasy-rankings/week-7-fantasy-football-rankings-the-blueprint-2025
+      analyst: winks
+      trust_tier: core
+      title: 'Week 7 Fantasy Football Rankings: The Blueprint 2025'
+      content_tag: weekly
+    - url: https://underdognetwork.com/football/fantasy-rankings/week-8-fantasy-football-rankings-the-blueprint-2025
+      analyst: winks
+      trust_tier: core
+      title: 'Week 8 Fantasy Football Rankings: The Blueprint 2025'
+      content_tag: weekly
+    - url: https://underdognetwork.com/football/fantasy-rankings/week-9-fantasy-football-rankings-the-blueprint-2025
+      analyst: winks
+      trust_tier: core
+      title: 'Week 9 Fantasy Football Rankings: The Blueprint 2025'
+      content_tag: weekly
+    - url: https://underdognetwork.com/football/fantasy-rankings/week-10-fantasy-football-rankings-the-blueprint-2025
+      analyst: winks
+      trust_tier: core
+      title: 'Week 10 Fantasy Football Rankings: The Blueprint 2025'
+      content_tag: weekly
+    - url: https://underdognetwork.com/football/fantasy-rankings/week-11-fantasy-football-rankings-the-blueprint-2025
+      analyst: winks
+      trust_tier: core
+      title: 'Week 11 Fantasy Football Rankings: The Blueprint 2025'
+      content_tag: weekly
+    - url: https://underdognetwork.com/football/fantasy-rankings/week-12-fantasy-football-rankings-the-blueprint-2025
+      analyst: winks
+      trust_tier: core
+      title: 'Week 12 Fantasy Football Rankings: The Blueprint 2025'
+      content_tag: weekly
+    - url: https://underdognetwork.com/football/fantasy-rankings/week-13-fantasy-football-rankings-the-blueprint-2025
+      analyst: winks
+      trust_tier: core
+      title: 'Week 13 Fantasy Football Rankings: The Blueprint 2025'
+      content_tag: weekly
+    - url: https://underdognetwork.com/football/fantasy-rankings/week-14-fantasy-football-rankings-the-blueprint-2025
+      analyst: winks
+      trust_tier: core
+      title: 'Week 14 Fantasy Football Rankings: The Blueprint 2025'
+      content_tag: weekly
+    - url: https://underdognetwork.com/football/fantasy-rankings/week-15-fantasy-football-rankings-the-blueprint-2025
+      analyst: winks
+      trust_tier: core
+      title: 'Week 15 Fantasy Football Rankings: The Blueprint 2025'
+      content_tag: weekly
+    - url: https://underdognetwork.com/football/fantasy-rankings/week-16-fantasy-football-rankings-the-blueprint-2025
+      analyst: winks
+      trust_tier: core
+      title: 'Week 16 Fantasy Football Rankings: The Blueprint 2025'
+      content_tag: weekly
+    - url: https://underdognetwork.com/football/fantasy-rankings/week-17-fantasy-football-rankings-the-blueprint-2025
+      analyst: winks
+      trust_tier: core
+      title: 'Week 17 Fantasy Football Rankings: The Blueprint 2025'
+      content_tag: weekly
+    - url: https://underdognetwork.com/football/best-ball-research/dont-be-dumb-when-you-draft-a-zero-rb-team-in-2025
+      analyst: winks
+      trust_tier: core
+      title: Don't Be Dumb When You Draft a Zero RB Team in 2025
+      content_tag: preview
+    - url: https://underdognetwork.com/football/best-ball-research/2025-fantasy-football-player-projections-26-things-to-know
+      analyst: winks
+      trust_tier: core
+      title: '2025 Fantasy Football Player Projections: 26 Things to Know'
+      content_tag: preview
+    - url: https://underdognetwork.com/football/best-ball-research/the-eliminator-2025-pick-by-pick-data
+      analyst: winks
+      trust_tier: core
+      title: 'The Eliminator 2025: Pick by Pick Data'
+      content_tag: preview
+    - url: https://www.fantasypoints.com/nfl/articles/2025/scott-barretts-fantasy-draft-guide#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: Scott Barrett's Fantasy Draft Guide 2025
+      content_tag: preview
+    - url: https://www.fantasypoints.com/nfl/articles/2025/fantasy-strength-of-schedule-wrs#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'Fantasy Strength of Schedule: WRs'
+      content_tag: preview
+    - url: https://www.fantasypoints.com/nfl/articles/2025/fantasy-strength-of-schedule-rbs#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'Fantasy Strength of Schedule: RBs'
+      content_tag: preview
+    - url: https://www.fantasypoints.com/nfl/articles/2025/barretts-nfl-rookie-dynasty-rankings#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: Barrett's NFL Rookie Dynasty Rankings
+      content_tag: draft
+    - url: https://www.fantasypoints.com/nfl/articles/2025/scott-barretts-rookie-rb-dynasty-rankings#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: Scott Barrett's Rookie RB Dynasty Rankings
+      content_tag: draft
+    - url: https://www.fantasypoints.com/nfl/articles/2025/scott-barretts-rookie-wr-dynasty-rankings#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: Scott Barrett's Rookie WR Dynasty Rankings
+      content_tag: draft
+    - url: https://www.fantasypoints.com/nfl/articles/2026/whitefields-nfl-mock-draft-30
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: Whitefield's NFL Mock Draft 3.0
+      content_tag: draft
+    - url: https://www.fantasypoints.com/nfl/articles/2025/scott-barretts-analytics-darlings-tes#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'Scott Barrett''s Analytics Darlings: TEs'
+      content_tag: preview
+    - url: https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-17#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'The Everything Report: Week 17'
+      content_tag: weekly
+    - url: https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-16#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'The Everything Report: Week 16'
+      content_tag: weekly
+    - url: https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-15#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'The Everything Report: Week 15'
+      content_tag: weekly
+    - url: https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-14#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'The Everything Report: Week 14'
+      content_tag: weekly
+    - url: https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-13#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'The Everything Report: Week 13'
+      content_tag: weekly
+    - url: https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-12#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'The Everything Report: Week 12'
+      content_tag: weekly
+    - url: https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-11#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'The Everything Report: Week 11'
+      content_tag: weekly
+    - url: https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-10#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'The Everything Report: Week 10'
+      content_tag: weekly
+    - url: https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-9#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'The Everything Report: Week 9'
+      content_tag: weekly
+    - url: https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-8#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'The Everything Report: Week 8'
+      content_tag: weekly
+    - url: https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-7#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'The Everything Report: Week 7'
+      content_tag: weekly
+    - url: https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-6#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'The Everything Report: Week 6'
+      content_tag: weekly
+    - url: https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-5#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'The Everything Report: Week 5'
+      content_tag: weekly
+    - url: https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-4#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'The Everything Report: Week 4'
+      content_tag: weekly
+    - url: https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-3#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'The Everything Report: Week 3'
+      content_tag: weekly
+    - url: https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-2#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'The Everything Report: Week 2'
+      content_tag: weekly
+    - url: https://www.fantasypoints.com/nfl/articles/2025/the-everything-report-week-1#/
+      analyst: barrett
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: 'The Everything Report: Week 1'
+      content_tag: weekly
   fantasy_football_2026:
     season: 2026
     default_content_tag: preview
     articles:
-      - url: "https://www.fantasypoints.com/nfl/articles/2026/ryan-heaths-rookie-te-rankings#/"
-        analyst: heath
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Ryan Heath's Rookie TE Rankings"
-        content_tag: draft
-      - url: "https://www.fantasypoints.com/nfl/articles/2026/ryan-heaths-rookie-wr-rankings#/"
-        analyst: heath
-        trust_tier: core
-        cookies: "cookies/fantasypoints.txt"
-        title: "Ryan Heath's Rookie WR Rankings"
-        content_tag: draft
-      - url: "https://underdognetwork.com/football/nfl-draft/hayden-winks-mock-draft-1-0-pre-combine-notes"
-        analyst: winks
-        trust_tier: core
-        title: "Hayden Winks Mock Draft 1.0: Pre-Combine Notes"
-        content_tag: draft
-      - url: "https://underdognetwork.com/football/nfl-draft/top-75-prospects-in-the-2026-nfl-draft-post-nfl-combine"
-        analyst: winks
-        trust_tier: core
-        title: "Top 75 Prospects in the 2026 NFL Draft: Post NFL Combine"
-        content_tag: draft
-      - url: "https://underdognetwork.com/football/nfl-draft/positional-value-the-economics-of-the-nfl-draft"
-        analyst: winks
-        trust_tier: core
-        title: "Positional Value: The Economics of the NFL Draft"
-        content_tag: evergreen
-      - url: "https://underdognetwork.com/football/analysis/grading-the-biggest-nfl-free-agency-moves"
-        analyst: winks
-        trust_tier: core
-        title: "Grading the Biggest NFL Free Agency Moves"
-        content_tag: preview
+    - url: https://www.fantasypoints.com/nfl/articles/2026/ryan-heaths-rookie-te-rankings#/
+      analyst: heath
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: Ryan Heath's Rookie TE Rankings
+      content_tag: draft
+    - url: https://www.fantasypoints.com/nfl/articles/2026/ryan-heaths-rookie-wr-rankings#/
+      analyst: heath
+      trust_tier: core
+      cookies: cookies/fantasypoints.txt
+      title: Ryan Heath's Rookie WR Rankings
+      content_tag: draft
+    - url: https://underdognetwork.com/football/nfl-draft/hayden-winks-mock-draft-1-0-pre-combine-notes
+      analyst: winks
+      trust_tier: core
+      title: 'Hayden Winks Mock Draft 1.0: Pre-Combine Notes'
+      content_tag: draft
+    - url: https://underdognetwork.com/football/nfl-draft/top-75-prospects-in-the-2026-nfl-draft-post-nfl-combine
+      analyst: winks
+      trust_tier: core
+      title: 'Top 75 Prospects in the 2026 NFL Draft: Post NFL Combine'
+      content_tag: draft
+    - url: https://underdognetwork.com/football/nfl-draft/positional-value-the-economics-of-the-nfl-draft
+      analyst: winks
+      trust_tier: core
+      title: 'Positional Value: The Economics of the NFL Draft'
+      content_tag: evergreen
+    - url: https://underdognetwork.com/football/analysis/grading-the-biggest-nfl-free-agency-moves
+      analyst: winks
+      trust_tier: core
+      title: Grading the Biggest NFL Free Agency Moves
+      content_tag: preview
+    - url: https://mattwaldmanrsp.com/2026/03/31/the-2026-rsp-pre-draft-publications-is-ready-for-download/
+      source: Rookie Scouting Portfolio
+      analyst: waldman
+      author: Matt Waldman
+      trust_tier: core
+      title: The 2026 RSP Pre-Draft & Post-Draft Publications Are Ready for Download!
+      content_tag: draft
+      published_at: '2026-03-31'
+      resource_type: guide_landing_page
+      refresh_scope: current_season_backfill
+      access: paid_download
+      research_tags:
+      - rookies
+      - scouting
+      - rankings
+      - landing-spots
+      formats:
+      - dynasty
+      - redraft
+      selection_reason: Fills the missing 2026 edition of a core corpus source with the full pre-draft portfolio and its post-draft fit, depth-chart, and ranking update.
+    - url: https://www.pff.com/news/draft-2026-pff-nfl-draft-guide
+      source: PFF
+      analyst: pff
+      author: PFF.com
+      trust_tier: core
+      title: 2026 PFF NFL Draft Guide
+      content_tag: draft
+      published_at: '2026-04-08'
+      resource_type: interactive_guide
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - rookies
+      - scouting
+      - grades
+      - measurables
+      - rankings
+      formats:
+      - dynasty
+      - redraft
+      selection_reason: Current edition of the PFF draft guide already represented in the corpus, combining multi-year grades, measurables, positional rankings, and prospect analysis.
+    - url: https://www.fantasypoints.com/nfl/articles/2026/ryan-heaths-rookie-rb-rankings
+      source: Fantasy Points
+      analyst: heath
+      author: Ryan Heath
+      trust_tier: core
+      title: Ryan Heath's 2026 Rookie RB Rankings
+      content_tag: draft
+      published_at: '2026-04-15'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - rookies
+      - running-backs
+      - rankings
+      - prospect-modeling
+      formats:
+      - dynasty
+      selection_reason: Completes Heath’s position-by-position 2026 rookie series with the missing running-back model and rankings.
+      cookies: cookies/fantasypoints.txt
+    - url: https://www.fantasypoints.com/nfl/articles/2026/heaths-nfl-draft-fantasy-takeaways
+      source: Fantasy Points
+      analyst: heath
+      author: Ryan Heath
+      trust_tier: core
+      title: Heath's 2026 NFL Draft Fantasy Takeaways
+      content_tag: draft
+      published_at: '2026-04-24'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - rookies
+      - landing-spots
+      - draft-capital
+      - fantasy-impact
+      formats:
+      - dynasty
+      - redraft
+      - best_ball
+      selection_reason: Immediate post-draft synthesis of capital, landing spots, and the fantasy implications of Heath’s pre-draft modeling.
+      cookies: cookies/fantasypoints.txt
+    - url: https://underdognetwork.com/football/fantasy-rankings/fantasy-football-rankings-for-the-2026-nfl-draft-class
+      source: Underdog Network
+      analyst: winks
+      author: Hayden Winks
+      trust_tier: core
+      title: Fantasy Football Rankings for the 2026 NFL Draft Class
+      content_tag: draft
+      published_at: '2026-04-24'
+      resource_type: rankings
+      refresh_scope: post_cutoff
+      access: public
+      research_tags:
+      - rookies
+      - rankings
+      - landing-spots
+      - draft-capital
+      formats:
+      - best_ball
+      - dynasty
+      - redraft
+      selection_reason: Re-ranks the entire rookie class after draft capital and landing spots, with both rookie-season and dynasty context.
+    - url: https://underdognetwork.com/football/analysis/the-biggest-fantasy-football-changes-for-veterans-post-nfl-draft
+      source: Underdog Network
+      analyst: winks
+      author: Hayden Winks
+      trust_tier: core
+      title: The Biggest Fantasy Football Changes for Veterans Post NFL Draft
+      content_tag: preview
+      published_at: '2026-04-27'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: public
+      research_tags:
+      - veterans
+      - depth-charts
+      - landing-spots
+      - stock-up-stock-down
+      formats:
+      - redraft
+      - best_ball
+      - dynasty
+      selection_reason: Captures the veteran winners and losers created by rookie additions, missed additions, trades, and depth-chart openings.
+    - url: https://underdognetwork.com/football/fantasy-rankings/2026-fantasy-football-rankings
+      source: Underdog Network
+      analyst: winks
+      author: Hayden Winks
+      trust_tier: core
+      title: 2026 Fantasy Football Rankings - Post NFL Draft
+      content_tag: preview
+      published_at: '2026-04-28'
+      resource_type: rankings
+      refresh_scope: post_cutoff
+      access: public
+      research_tags:
+      - rankings
+      - post-draft
+      - adp
+      - fantasy-points-over-replacement
+      formats:
+      - best_ball
+      - redraft
+      selection_reason: The first full post-draft 2026 board from a core corpus analyst, tied directly to Underdog ADP and replacement-value framing.
+    - url: https://www.draftsharks.com/article/rookie-guide
+      source: Draft Sharks
+      analyst: smola
+      author: Jared Smola
+      trust_tier: core
+      title: Draft Sharks 2026 Rookie Guide
+      content_tag: draft
+      published_at: '2026-04-29'
+      resource_type: download_landing_page
+      refresh_scope: post_cutoff
+      access: free_email_gated_download
+      research_tags:
+      - rookies
+      - rankings
+      - model-scores
+      - scouting
+      - comparables
+      formats:
+      - dynasty
+      - redraft
+      selection_reason: Current post-draft edition of the Draft Sharks rookie guide already represented in the corpus, with rankings, model scores, metrics, and scouting reports.
+    - url: https://www.draftsharks.com/article/2026-rookie-rankings
+      source: Draft Sharks
+      analyst: hallam
+      author: Shane Hallam
+      trust_tier: core
+      title: '2026 Dynasty Rookie Rankings: You''re About to Be Disappointed (Updated April 30)'
+      content_tag: draft
+      published_at: '2026-04-30'
+      resource_type: rankings
+      refresh_scope: post_cutoff
+      access: public_or_account
+      research_tags:
+      - rookies
+      - dynasty
+      - rankings
+      - rookie-model
+      formats:
+      - dynasty
+      selection_reason: A post-draft top-100 board that makes the class drop-offs and weak landing spots explicit rather than flattening them into consensus ranks.
+    - url: https://www.draftsharks.com/article/dynasty-rookie-draft-pick-tiers
+      source: Draft Sharks
+      analyst: hallam
+      author: Shane Hallam
+      trust_tier: core
+      title: 'The 2026 Rookie Dynasty Tier List: Because Rankings Lie'
+      content_tag: draft
+      published_at: '2026-05-08'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: public_or_account
+      research_tags:
+      - rookies
+      - dynasty
+      - tiers
+      - trade-strategy
+      formats:
+      - dynasty
+      selection_reason: Turns the rookie board into actionable tier breaks for trading up, trading down, and valuing rookie picks.
+    - url: https://www.fantasypoints.com/nfl/articles/2026/finding-the-next-jaxon-smith-njigba-playcaller-tendencies
+      source: Fantasy Points
+      analyst: heath
+      author: Ryan Heath
+      trust_tier: core
+      title: 'Finding the Next Jaxon Smith-Njigba: Playcaller Tendencies'
+      content_tag: evergreen
+      published_at: '2026-05-14'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - playcallers
+      - personnel-usage
+      - wide-receivers
+      - breakouts
+      formats:
+      - redraft
+      - best_ball
+      - dynasty
+      selection_reason: Links coordinator personnel tendencies to receiver breakout paths, a repeatable research edge rather than a simple player list.
+      cookies: cookies/fantasypoints.txt
+    - url: https://www.fantasypoints.com/nfl/articles/2026/heaths-favorite-best-ball-values
+      source: Fantasy Points
+      analyst: heath
+      author: Ryan Heath
+      trust_tier: supplementary
+      title: Heath's Favorite 2026 Best Ball Values
+      content_tag: preview
+      published_at: '2026-05-26'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - best-ball
+      - adp
+      - values
+      - market
+      formats:
+      - best_ball
+      selection_reason: A useful timestamped market snapshot that translates the broader research into current Underdog and DraftKings prices.
+      cookies: cookies/fantasypoints.txt
+    - url: https://receptionperception.com/matt-harmons-dynasty-rankings-tool/
+      source: Reception Perception
+      analyst: harmon
+      author: Matt Harmon
+      trust_tier: core
+      title: Matt Harmon's Dynasty Rankings Tool
+      content_tag: preview
+      published_at: '2026-06-03'
+      resource_type: living_rankings_tool
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - dynasty
+      - rankings
+      - living-tool
+      - wide-receivers
+      formats:
+      - dynasty
+      selection_reason: A current, maintainable dynasty ranking layer from the same charting source as the corpus rather than a one-time static article.
+      update_cadence: living resource; revisit during the preseason
+    - url: https://www.fantasypoints.com/nfl/articles/2026/fantasy-football-qb-stats-what-matters
+      source: Fantasy Points
+      analyst: heath
+      author: Ryan Heath
+      trust_tier: core
+      title: '2026 Fantasy Football QB Stats: What Matters'
+      content_tag: evergreen
+      published_at: '2026-06-09'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - quarterbacks
+      - predictive-metrics
+      - correlation
+      - projections
+      formats:
+      - redraft
+      - best_ball
+      - dynasty
+      selection_reason: Separates descriptive quarterback stats from the metrics that are most useful for forecasting future fantasy scoring.
+      cookies: cookies/fantasypoints.txt
+    - url: https://mattwaldmanrsp.com/2026/06/09/rsp-dynasty-rankings-projections-june-2026-update-is-now-available-for-paid-2026-subscribers/
+      source: Rookie Scouting Portfolio
+      analyst: waldman
+      author: Matt Waldman
+      trust_tier: core
+      title: 'RSP Dynasty Rankings & Projections: June 2026 Update'
+      content_tag: preview
+      published_at: '2026-06-09'
+      resource_type: subscriber_update
+      refresh_scope: post_cutoff
+      access: password_protected_subscription
+      research_tags:
+      - dynasty
+      - rankings
+      - projections
+      - rookies
+      - veterans
+      formats:
+      - dynasty
+      selection_reason: Adds Waldman’s current dynasty rankings and projections after the draft, complementing the scouting portfolio with actionable NFL values.
+    - url: https://www.fantasypoints.com/nfl/articles/2026/5-small-samples-to-guide-fantasy-drafts
+      source: Fantasy Points
+      analyst: heath
+      author: Ryan Heath
+      trust_tier: core
+      title: 5 Small Samples to Guide 2026 Fantasy Drafts
+      content_tag: evergreen
+      published_at: '2026-06-11'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - small-samples
+      - predictive-analysis
+      - player-evaluation
+      - drafts
+      formats:
+      - redraft
+      - best_ball
+      selection_reason: A disciplined treatment of partial-season evidence that identifies when small samples should and should not move 2026 projections.
+      cookies: cookies/fantasypoints.txt
+    - url: https://underdognetwork.com/football/best-ball-research/best-bowl-mania-downloadable-pick-by-pick-data-2025-2026
+      source: Underdog Network
+      analyst: underdog
+      author: Underdog Fantasy
+      trust_tier: core
+      title: Best Bowl Mania Downloadable Pick-by-Pick Data (2025-2026)
+      content_tag: evergreen
+      published_at: '2026-06-26'
+      resource_type: dataset_landing_page
+      refresh_scope: post_cutoff
+      access: public
+      research_tags:
+      - best-ball
+      - dataset
+      - pick-by-pick
+      - adp
+      - roster-construction
+      formats:
+      - best_ball
+      selection_reason: Provides raw pick-by-pick contest data for independent ADP, stacking, exposure, and roster-construction research.
+    - url: https://www.draftsharks.com/article/things-i-learned-doing-fantasy-football-projections
+      source: Draft Sharks
+      analyst: smola
+      author: Jared Smola
+      trust_tier: core
+      title: 136 Things I Learned Doing 2026 Fantasy Football Projections
+      content_tag: preview
+      published_at: '2026-06-29'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: public_or_account
+      research_tags:
+      - projections
+      - team-research
+      - player-usage
+      - rates
+      formats:
+      - redraft
+      - best_ball
+      selection_reason: A dense projection-builder’s notebook that surfaces team and player assumptions normally hidden behind final rankings.
+    - url: https://www.fantasypoints.com/nfl/articles/2026/fantasy-factors-understanding-route-depth
+      source: Fantasy Points
+      analyst: dhanani
+      author: Zain Dhanani
+      trust_tier: core
+      title: 'Fantasy Factors: Understanding Route Depth'
+      content_tag: evergreen
+      published_at: '2026-06-30'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - wide-receivers
+      - route-depth
+      - efficiency
+      - predictive-metrics
+      formats:
+      - redraft
+      - best_ball
+      - dynasty
+      selection_reason: Converts route-depth data into actionable player-evaluation takeaways and challenges simplistic air-yards assumptions.
+      cookies: cookies/fantasypoints.txt
+    - url: https://www.draftsharks.com/article/fantasy-environment-score
+      source: Draft Sharks
+      analyst: smola
+      author: Jared Smola
+      trust_tier: core
+      title: 'Fantasy Environment Score: Ranking the NFL Offenses Built to Feed Fantasy Points'
+      content_tag: preview
+      published_at: '2026-07-07'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: public_or_account
+      research_tags:
+      - team-context
+      - betting-markets
+      - game-environment
+      - projections
+      formats:
+      - redraft
+      - best_ball
+      selection_reason: Combines market-implied scoring and game-environment inputs into an offense-level adjustment that can break close player-ranking ties.
+    - url: https://www.fantasypoints.com/nfl/articles/2026/nfl-offensive-line-rankings
+      source: Fantasy Points
+      analyst: dibenedetto
+      author: Scott DiBenedetto
+      trust_tier: supplementary
+      title: 2026 NFL Offensive Line Rankings
+      content_tag: preview
+      published_at: '2026-07-07'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - offensive-lines
+      - team-context
+      - running-backs
+      - quarterbacks
+      formats:
+      - redraft
+      - best_ball
+      selection_reason: Adds a structured trench-quality input for adjusting rushing efficiency, protection, and offense-level projections.
+      cookies: cookies/fantasypoints.txt
+    - url: https://www.draftsharks.com/article/fantasy-football-draft-strategy-guide
+      source: Draft Sharks
+      analyst: smola
+      author: Jared Smola
+      trust_tier: core
+      title: 'Fantasy Football Draft Guide: 12-Team PPR Draft Strategy'
+      content_tag: preview
+      published_at: '2026-07-09'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: public_or_account
+      research_tags:
+      - draft-strategy
+      - ppr
+      - roster-construction
+      - adp
+      formats:
+      - redraft
+      selection_reason: A full round-by-round PPR plan that joins player value, roster construction, positional scarcity, and current ADP.
+    - url: https://www.fantasypoints.com/nfl/articles/2026/new-playcallers-fantasy-football-impact
+      source: Fantasy Points
+      analyst: heath
+      author: Ryan Heath
+      trust_tier: core
+      title: '2026 New Playcallers: Fantasy Football Impact'
+      content_tag: preview
+      published_at: '2026-07-09'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - playcallers
+      - coaching-changes
+      - scheme
+      - team-tendencies
+      formats:
+      - redraft
+      - best_ball
+      - dynasty
+      selection_reason: The mature preseason version of Heath’s playcaller research, translating coaching changes into team and player projection adjustments.
+      cookies: cookies/fantasypoints.txt
+    - url: https://www.fantasypoints.com/nfl/articles/2026/gurus-guys-best-fantasy-football-picks
+      source: Fantasy Points
+      analyst: hansen
+      author: John Hansen
+      trust_tier: supplementary
+      title: 'Guru''s Guys 2026: Best Fantasy Football Picks'
+      content_tag: preview
+      published_at: '2026-07-10'
+      resource_type: article
+      refresh_scope: post_cutoff
+      access: subscription
+      research_tags:
+      - player-targets
+      - redraft
+      - conviction-list
+      - values
+      formats:
+      - redraft
+      selection_reason: A concise conviction list from the site’s lead veteran analyst, useful after the model-heavy pieces establish the baseline.
+      cookies: cookies/fantasypoints.txt
+    - url: https://www.draftsharks.com/article/fantasy-football-tiers
+      source: Draft Sharks
+      analyst: smola
+      author: Jared Smola
+      trust_tier: core
+      title: '2026 Fantasy Football Tiers: Maximize Value With Every Pick'
+      content_tag: preview
+      published_at: '2026-07-17'
+      resource_type: rankings
+      refresh_scope: post_cutoff
+      access: public_or_account
+      research_tags:
+      - tiers
+      - rankings
+      - value-cliffs
+      - drafts
+      formats:
+      - redraft
+      selection_reason: The newest high-value update in the reviewed set, exposing positional cliffs and value pockets that flat rankings obscure.
+paywalled_skipped_2026:
+- url: https://www.nytimes.com/athletic/interactive/the-beast-2026/
+  source: The Athletic
+  reason: 'paywalled/JS-gated: extraction yielded only a teaser stub'
+- url: https://receptionperception.com/the-troubling-history-of-skewed-alignment-wide-receiver-prospects-in-reception-perception/
+  source: Reception Perception
+  reason: 'paywalled/JS-gated: extraction yielded only a teaser stub'
+- url: https://receptionperception.com/how-do-prospects-who-dont-separate-in-reception-perception-perform-in-the-nfl/
+  source: Reception Perception
+  reason: 'paywalled/JS-gated: extraction yielded only a teaser stub'
+- url: https://receptionperception.com/2026-rookie-wr-roundup-mini-samples-on-cyrus-allen-reggie-virgil-kendrick-law-and-more/
+  source: Reception Perception
+  reason: 'paywalled/JS-gated: extraction yielded only a teaser stub'
+- url: https://receptionperception.com/matt-harmons-nfl-draft-prospect-wr-rankings-2021-2025-stacked/
+  source: Reception Perception
+  reason: 'paywalled/JS-gated: extraction yielded only a teaser stub'
+- url: https://www.fantasypoints.com/nfl/articles/2026/ryan-heaths-dynasty-rookie-rankings
+  source: Fantasy Points
+  reason: 'paywalled/JS-gated: extraction yielded only a teaser stub'
+- url: https://www.fantasypoints.com/nfl/articles/2026/scott-barretts-dynasty-rookie-rankings
+  source: Fantasy Points
+  reason: 'paywalled/JS-gated: extraction yielded only a teaser stub'
+- url: https://underdognetwork.com/football/analysis/hayden-winks-2025-fantasy-football-stats-and-charts
+  source: Underdog Network
+  reason: 'paywalled/JS-gated: extraction yielded only a teaser stub'
+- url: https://www.pff.com/news/fantasy-football-rankings-top-300-ppr-big-board
+  source: PFF
+  reason: 'paywalled/JS-gated: extraction yielded only a teaser stub'
+- url: https://www.pff.com/news/fantasy-football-2026-perfect-draft-strategy-round-by-round-for-12-team-leagues
+  source: PFF
+  reason: 'paywalled/JS-gated: extraction yielded only a teaser stub'
+- url: https://lateround.com/fantasy-football-draft-guide/
+  source: Late-Round Fantasy Football
+  reason: 'paywalled/JS-gated: extraction yielded only a teaser stub'
+- url: https://lateround.com/prospect-guide/
+  source: Late-Round Fantasy Football
+  reason: 'paywalled/JS-gated: extraction yielded only a teaser stub'
