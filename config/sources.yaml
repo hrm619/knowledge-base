@@ -1,9 +1,17 @@
 # Knowledge Base — Source Configuration
 # Defines YouTube channels, local files, and web articles for batch ingestion.
+#
+# Channel `cutoff` is a watermark, not a season boundary: advance it after each
+# run to the day before the newest ingested video. Re-ingest is safe either way
+# (dedup is on raw_text_hash), but a stale cutoff re-fetches captions for every
+# video since that date. Last podcast run: 2026-07-25.
+#
+# No `season:` here on purpose. This domain is all continuous channel feeds, whose
+# season is derived per video from its upload date (`seasons.season_for_date`); a
+# declared value would only apply to `files`/`articles` and would mislead here.
 
 domains:
   fantasy_football:
-    season: 2025
     default_content_tag: preview
 
     channels:
@@ -11,19 +19,19 @@ domains:
         url: "https://www.youtube.com/@LateRoundFF"
         analyst: jj
         trust_tier: core
-        cutoff: "2026-04-01"
+        cutoff: "2026-07-24"
 
       - name: "FantasyPoints / Scott Barrett"
         url: "https://www.youtube.com/@FantasyPoints"
         analyst: barrett
         trust_tier: core
-        cutoff: "2026-04-01"
+        cutoff: "2026-07-24"
 
       - name: "Hayden Winks / Underdog"
         url: "https://www.youtube.com/@UnderdogFantasy"
         analyst: winks
         trust_tier: core
-        cutoff: "2026-04-01"
+        cutoff: "2026-07-24"
 
     files: []
     # Example file entries:

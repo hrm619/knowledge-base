@@ -23,6 +23,7 @@ from knowledge_base.embedder import (
     get_or_create_collection,
     store_chunks,
 )
+from knowledge_base.seasons import season_for_date
 
 logger = logging.getLogger(__name__)
 
@@ -97,7 +98,7 @@ def ingest_url(
     analyst: str,
     trust_tier: str,
     domain: str,
-    season: int,
+    season: int | None,
     content_tag: str,
     settings: Settings,
     kb_conn: sqlite3.Connection,
@@ -107,12 +108,19 @@ def ingest_url(
     title_override: str | None = None,
     published_at_override: str | None = None,
 ) -> str:
+    """Ingest a YouTube video. Pass `season=None` to derive it from the upload date.
+
+    Channel feeds publish across season boundaries, so callers iterating a channel
+    should always pass None rather than a single declared season.
+    """
     from yt_transcriber.pipeline import process_url_to_transcript
 
     # Get metadata from YouTube
     yt_meta = _extract_youtube_metadata(url)
     title = title_override or yt_meta["title"]
     published_at = published_at_override or yt_meta["published_at"]
+    if season is None:
+        season = season_for_date(published_at)
 
     # Transcribe
     logger.info("Transcribing: %s", title)

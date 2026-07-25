@@ -1,3 +1,4 @@
+from typing import Any
 from unittest.mock import patch
 
 import chromadb
@@ -71,7 +72,7 @@ def _make_channel(**overrides):
 
 
 def _make_file(**overrides):
-    defaults = {
+    defaults: dict[str, Any] = {
         "path": "test.txt",
         "analyst": "test",
         "trust_tier": "core",
@@ -154,6 +155,9 @@ def test_run_batch_processes_channels(
     assert results[0].status == "ingested"
     assert results[0].chunks == 5
     mock_ingest.assert_called_once()
+    # Channels must defer the season to per-video derivation, even though this
+    # domain declares 2025 — a feed publishes across season boundaries.
+    assert mock_ingest.call_args.kwargs["season"] is None
 
 
 @patch("knowledge_base.batch.ingest_url")
@@ -258,7 +262,7 @@ def test_run_batch_processes_files(
 
 
 def _make_article(**overrides):
-    defaults = {
+    defaults: dict[str, Any] = {
         "url": "https://example.com/article",
         "analyst": "barrett",
         "trust_tier": "core",
@@ -325,6 +329,51 @@ def test_run_batch_processes_articles(
     assert call_kwargs["url"] == "https://example.com/article"
     assert call_kwargs["analyst"] == "barrett"
     assert call_kwargs["title_override"] == "Test Article"
+    assert call_kwargs["season"] == 2025  # inherited from the domain
+
+
+@patch("knowledge_base.batch.ingest_web")
+def test_article_season_overrides_domain(
+    mock_ingest,
+    batch_settings,
+    batch_kb_conn,
+    batch_chroma,
+    mock_openai_client,
+):
+    """Per-entry season lets one domain hold several seasons of curated work —
+    the whole point of collapsing the per-season article domains into one collection."""
+    mock_ingest.return_value = "content-id-a2"
+    config = _make_config(articles=[_make_article(season=2026)])
+    run_batch(
+        config=config,
+        domain_filter=None,
+        settings=batch_settings,
+        kb_conn=batch_kb_conn,
+        chroma_client=batch_chroma,
+        openai_client=mock_openai_client,
+    )
+    assert mock_ingest.call_args.kwargs["season"] == 2026
+
+
+@patch("knowledge_base.batch.ingest_file")
+def test_file_season_overrides_domain(
+    mock_ingest,
+    batch_settings,
+    batch_kb_conn,
+    batch_chroma,
+    mock_openai_client,
+):
+    mock_ingest.return_value = "content-id-f2"
+    config = _make_config(files=[_make_file(season=2024)])
+    run_batch(
+        config=config,
+        domain_filter=None,
+        settings=batch_settings,
+        kb_conn=batch_kb_conn,
+        chroma_client=batch_chroma,
+        openai_client=mock_openai_client,
+    )
+    assert mock_ingest.call_args.kwargs["season"] == 2024
 
 
 @patch("knowledge_base.batch.ingest_web")

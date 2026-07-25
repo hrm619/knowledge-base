@@ -146,7 +146,12 @@ def ingest() -> None:
     type=click.Choice(["core", "supplementary", "exploratory"]),
 )
 @click.option("--domain", required=True, help="Domain name for collection")
-@click.option("--season", default=0, type=int, help="Season year")
+@click.option(
+    "--season",
+    default=None,
+    type=int,
+    help="Season year (for YouTube, derived from the upload date when omitted)",
+)
 @click.option("--content-tag", default="", help="Content tag (preview, evergreen, retrospective, draft_strategy)")
 @click.option("--title", default=None, help="Override auto-detected title")
 @click.option("--published-at", default=None, help="Override auto-detected date (YYYY-MM-DD)")
@@ -164,7 +169,7 @@ def ingest_url_cmd(
     analyst: str,
     trust_tier: str,
     domain: str,
-    season: int,
+    season: int | None,
     content_tag: str,
     title: str | None,
     published_at: str | None,
@@ -210,7 +215,8 @@ def ingest_url_cmd(
             analyst=analyst,
             trust_tier=trust_tier,
             domain=domain,
-            season=season,
+            # Web pages often have no reliable date to derive from; 0 means unset.
+            season=season or 0,
             content_tag=content_tag,
             settings=app.settings,
             kb_conn=app.kb_conn,

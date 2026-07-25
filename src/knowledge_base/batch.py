@@ -39,6 +39,11 @@ def _resolve_content_tag(entry_tag: str, domain_default: str) -> str:
     return entry_tag if entry_tag else domain_default
 
 
+def _resolve_season(entry_season: int, domain_default: int) -> int:
+    """Per-entry season wins, so one domain can hold several seasons of curated work."""
+    return entry_season if entry_season else domain_default
+
+
 def run_batch(
     config: SourcesConfig,
     domain_filter: str | None,
@@ -100,7 +105,10 @@ def run_batch(
                         analyst=channel.analyst,
                         trust_tier=channel.trust_tier,
                         domain=domain_name,
-                        season=season,
+                        # Derived per video from its upload date, never `domain_cfg.season`:
+                        # a channel publishes across season boundaries, so one declared
+                        # season would mislabel everything outside it.
+                        season=None,
                         content_tag=content_tag,
                         settings=settings,
                         kb_conn=kb_conn,
@@ -140,6 +148,7 @@ def run_batch(
         # --- Files ---
         for file_entry in domain_cfg.files:
             content_tag = _resolve_content_tag(file_entry.content_tag, default_tag)
+            entry_season = _resolve_season(file_entry.season, season)
 
             # Resolve path relative to config directory
             if config_dir:
@@ -169,7 +178,7 @@ def run_batch(
                     trust_tier=file_entry.trust_tier,
                     domain=domain_name,
                     title=file_entry.title,
-                    season=season,
+                    season=entry_season,
                     content_tag=content_tag,
                     settings=settings,
                     kb_conn=kb_conn,
@@ -209,6 +218,7 @@ def run_batch(
         # --- Articles ---
         for article in domain_cfg.articles:
             content_tag = _resolve_content_tag(article.content_tag, default_tag)
+            entry_season = _resolve_season(article.season, season)
 
             if dry_run:
                 results.append(
@@ -238,7 +248,7 @@ def run_batch(
                     analyst=article.analyst,
                     trust_tier=article.trust_tier,
                     domain=domain_name,
-                    season=season,
+                    season=entry_season,
                     content_tag=content_tag,
                     settings=settings,
                     kb_conn=kb_conn,
