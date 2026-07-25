@@ -65,6 +65,28 @@ The `ingest url` command auto-detects YouTube vs web URLs. For paywalled web art
 - **Vector store**: ChromaDB with persistent storage, one collection per domain
 - **Embeddings**: OpenAI `text-embedding-3-small`, 1536 dimensions
 - **Chunking**: 500 tokens, 50 overlap, sentence-boundary snapping, metadata headers prepended
+- **`season` is derived for channels, declared for files/articles**: `seasons.season_for_date`
+  maps a publication date to an NFL season (March boundary — post-Super-Bowl content is about the
+  upcoming season). `batch.py` passes `season=None` for channel videos so each gets its own; a
+  domain-level `season:` in the config would be a constant where a variable is needed, and it was
+  stamping every video in `fantasy_football` as 2025 from Dec 2024 through Jul 2026 (488 of 1,413
+  rows wrong; backfilled 2026-07-25). Curated `files`/`articles` keep the declared value. Passing
+  an explicit season to `ingest_url` still overrides derivation (e.g. a retrospective).
+- **`season` lives in two stores and must agree**: `content_record.season` in kb.db *and* every
+  chunk's chroma metadata, which is what `kb search --season` filters on. Updating one alone leaves
+  them disagreeing. It is *not* in the embedded chunk text (the header is `[SOURCE | DATE | TYPE]`),
+  so correcting it is a metadata rewrite — no re-embedding, no OpenAI cost.
+- **One fantasy domain; `season` is the axis, not the domain name**: the fantasy corpus was split
+  across `fantasy_football{,_2024,_2025,_2026}`, and since a domain *is* a chroma collection and
+  `search_corpus` takes a single domain with no cross-domain search, `season=2026` on the default
+  domain could not see the 2026 articles at all. Consolidated 2026-07-25 into `fantasy_football`
+  (44,066 chunks, 1,523 rows). Per-season *config* grouping now lives on the entries:
+  `FileEntry.season` / `ArticleEntry.season` override the domain's, so one domain holds several
+  seasons of curated work. **Don't reintroduce a per-season domain** — it silently narrows search.
+- **`insights_fantasy_football` is an orphan collection**: 1,123 chunks, zero rows in kb.db, and no
+  `season`/`published_at`/`source_type`/`title` metadata (only `analyst`). Invisible to `kb status`
+  and to every season/date filter, but reachable if something passes that domain to `search_corpus`.
+  Provenance unknown — don't treat it as part of the curated corpus.
 
 ## Integration
 

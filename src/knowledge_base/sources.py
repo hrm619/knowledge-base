@@ -40,6 +40,10 @@ class FileEntry(BaseModel):
     title: str
     published_at: str = ""
     content_tag: str = ""
+    # Overrides the domain's season. Curated entries spanning several seasons can
+    # then share one domain (= one chroma collection) instead of being split into
+    # per-season domains, which search cannot cross.
+    season: int = 0
 
     @field_validator("trust_tier")
     @classmethod
@@ -57,6 +61,8 @@ class ArticleEntry(BaseModel):
     published_at: str = ""
     content_tag: str = ""
     cookies: str = ""
+    # See FileEntry.season.
+    season: int = 0
 
     @field_validator("trust_tier")
     @classmethod

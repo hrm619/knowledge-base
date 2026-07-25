@@ -101,6 +101,85 @@ def test_ingest_url_full_flow(
 @patch("knowledge_base.ingest._extract_youtube_metadata")
 @patch("yt_transcriber.pipeline.process_url_to_transcript")
 @patch("knowledge_base.ingest.embed_chunks")
+def test_ingest_url_derives_season_from_upload_date(
+    mock_embed,
+    mock_transcript,
+    mock_meta,
+    ingest_kb_conn,
+    ingest_settings,
+    ingest_chroma,
+    mock_openai_client,
+):
+    """season=None derives from the upload date, and reaches both stores."""
+    mock_meta.return_value = {
+        "title": "July 2026 Video",
+        "published_at": "2026-07-25",
+        "uploader": "TestChannel",
+    }
+    mock_transcript.return_value = "Fantasy football content published during the 2026 preseason."
+    mock_embed.return_value = [[0.1] * 1536]
+
+    content_id = ingest_url(
+        url="https://youtube.com/watch?v=derive",
+        analyst="jj",
+        trust_tier="core",
+        domain="fantasy_football",
+        season=None,
+        content_tag="preview",
+        settings=ingest_settings,
+        kb_conn=ingest_kb_conn,
+        chroma_client=ingest_chroma,
+        openai_client=mock_openai_client,
+    )
+
+    row = ingest_kb_conn.execute("SELECT season FROM content_record WHERE content_id = ?", (content_id,)).fetchone()
+    assert dict(row)["season"] == 2026
+
+    # The chunk metadata is what `kb search --season` filters on, so it must agree
+    # with kb.db or the two stores disagree about the same content.
+    collection = ingest_chroma.get_collection("fantasy_football")
+    chunks = collection.get(where={"content_id": content_id}, include=["metadatas"])
+    assert chunks["metadatas"]
+    assert all(m["season"] == 2026 for m in chunks["metadatas"])
+
+
+@patch("knowledge_base.ingest._extract_youtube_metadata")
+@patch("yt_transcriber.pipeline.process_url_to_transcript")
+@patch("knowledge_base.ingest.embed_chunks")
+def test_ingest_url_explicit_season_overrides_derivation(
+    mock_embed,
+    mock_transcript,
+    mock_meta,
+    ingest_kb_conn,
+    ingest_settings,
+    ingest_chroma,
+    mock_openai_client,
+):
+    """A declared season still wins — retrospectives can discuss an older season."""
+    mock_meta.return_value = {"title": "Retro", "published_at": "2026-07-25", "uploader": "T"}
+    mock_transcript.return_value = "A look back at how the 2024 season actually played out."
+    mock_embed.return_value = [[0.1] * 1536]
+
+    content_id = ingest_url(
+        url="https://youtube.com/watch?v=retro",
+        analyst="jj",
+        trust_tier="core",
+        domain="fantasy_football",
+        season=2024,
+        content_tag="retrospective",
+        settings=ingest_settings,
+        kb_conn=ingest_kb_conn,
+        chroma_client=ingest_chroma,
+        openai_client=mock_openai_client,
+    )
+
+    row = ingest_kb_conn.execute("SELECT season FROM content_record WHERE content_id = ?", (content_id,)).fetchone()
+    assert dict(row)["season"] == 2024
+
+
+@patch("knowledge_base.ingest._extract_youtube_metadata")
+@patch("yt_transcriber.pipeline.process_url_to_transcript")
+@patch("knowledge_base.ingest.embed_chunks")
 def test_ingest_url_dedup_skips(
     mock_embed,
     mock_transcript,
