@@ -34,6 +34,18 @@ domains:
         cutoff: "2026-07-24"
 
     files: []
+
+    # Bulk, machine-generated entries live outside this file and are spliced in at load time.
+    # Reception Perception player profiles (WR/RB/QB, ~220 posts) are captured by
+    # `fantasy-data/scripts/fetch_rp.py --profiles`, which writes both the HTML and this list.
+    # Regenerate by re-running that; do not hand-edit the target.
+    #
+    # Its `season` comes from each profile's URL slug, not its publication date — RP publishes a
+    # season's profiles the following summer, so `season_for_date()` would file every one of them
+    # a year late.
+    files_from:
+      - "../../fantasy-data/data-dev/rp-site/sources_rp.yaml"
+
     # Example file entries:
     # - path: "data/articles/barrett-rb-tiers-2025.pdf"
     #   analyst: barrett

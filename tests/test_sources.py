@@ -185,3 +185,63 @@ def test_articles_default_empty(tmp_path):
     f = _write_yaml(tmp_path, data)
     config = load_sources_config(f)
     assert config.domains["test"].articles == []
+
+
+class TestFilesFrom:
+    """`files_from:` splices generated file lists into a domain (see _expand_files_from)."""
+
+    def _write_config(self, tmp_path, body):
+        cfg = tmp_path / "sources.yaml"
+        cfg.write_text(body)
+        return cfg
+
+    def test_generated_entries_are_spliced_in(self, tmp_path):
+        (tmp_path / "generated.yaml").write_text(
+            "files:\n"
+            '  - path: "/abs/one.html"\n'
+            "    analyst: harmon\n"
+            "    trust_tier: core\n"
+            '    title: "One"\n'
+            "    season: 2025\n"
+            "    content_tag: profile\n"
+        )
+        cfg = self._write_config(
+            tmp_path,
+            "domains:\n"
+            "  fantasy_football:\n"
+            "    files:\n"
+            '      - path: "hand.pdf"\n'
+            "        analyst: barrett\n"
+            "        trust_tier: core\n"
+            '        title: "Hand curated"\n'
+            "    files_from:\n"
+            '      - "generated.yaml"\n',
+        )
+        config = load_sources_config(cfg)
+        files = config.domains["fantasy_football"].files
+        assert [f.title for f in files] == ["Hand curated", "One"]
+        assert files[1].season == 2025
+        assert files[1].content_tag == "profile"
+
+    def test_target_resolved_relative_to_the_config_directory(self, tmp_path):
+        nested = tmp_path / "config"
+        nested.mkdir()
+        (nested / "generated.yaml").write_text(
+            'files:\n  - path: "/abs/x.html"\n    analyst: harmon\n    trust_tier: core\n    title: "X"\n'
+        )
+        cfg = self._write_config_at(nested, 'domains:\n  d:\n    files_from:\n      - "generated.yaml"\n')
+        assert len(load_sources_config(cfg).domains["d"].files) == 1
+
+    def _write_config_at(self, directory, body):
+        cfg = directory / "sources.yaml"
+        cfg.write_text(body)
+        return cfg
+
+    def test_missing_target_raises_rather_than_silently_shrinking_the_corpus(self, tmp_path):
+        cfg = self._write_config(tmp_path, 'domains:\n  d:\n    files_from:\n      - "nope.yaml"\n')
+        with pytest.raises(FileNotFoundError, match="files_from target"):
+            load_sources_config(cfg)
+
+    def test_absent_files_from_changes_nothing(self, tmp_path):
+        cfg = self._write_config(tmp_path, "domains:\n  d:\n    files: []\n")
+        assert load_sources_config(cfg).domains["d"].files == []

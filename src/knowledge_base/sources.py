@@ -77,11 +77,43 @@ class DomainConfig(BaseModel):
     default_content_tag: str = ""
     channels: list[ChannelEntry] = []
     files: list[FileEntry] = []
+    # Paths to generated YAML files whose `files:` lists are spliced into `files` at load time.
+    # See `_expand_files_from`.
+    files_from: list[str] = []
     articles: list[ArticleEntry] = []
 
 
 class SourcesConfig(BaseModel):
     domains: dict[str, DomainConfig]
+
+
+def _expand_files_from(config: SourcesConfig, base_dir: Path) -> None:
+    """Splice each domain's `files_from:` targets into its `files:` list.
+
+    Some corpus entries are produced in bulk by another tool rather than curated by hand — the
+    ~220 Reception Perception profiles emitted by `fantasy-data/scripts/fetch_rp.py`, for
+    instance. Inlining those would bury a hand-written config under generated text and commit
+    one machine's absolute paths to version control. `files_from` keeps `sources.yaml` the
+    single record of what the corpus contains while the generated part stays outside it.
+
+    Targets are resolved relative to the config file's own directory, and a missing one raises
+    rather than silently ingesting a smaller corpus than the config describes.
+    """
+    import yaml
+
+    for domain_name, domain in config.domains.items():
+        for reference in domain.files_from:
+            path = Path(reference)
+            if not path.is_absolute():
+                path = base_dir / path
+            if not path.exists():
+                raise FileNotFoundError(f"files_from target for domain '{domain_name}' not found: {path}")
+
+            raw = yaml.safe_load(path.read_text()) or {}
+            entries = raw.get("files") or []
+            if not isinstance(entries, list):
+                raise ValueError(f"files_from target {path} has a `files:` key that is not a list")
+            domain.files.extend(FileEntry.model_validate(entry) for entry in entries)
 
 
 def load_sources_config(config_path: Path) -> SourcesConfig:
@@ -94,4 +126,6 @@ def load_sources_config(config_path: Path) -> SourcesConfig:
     with open(config_path) as f:
         raw = yaml.safe_load(f)
 
-    return SourcesConfig.model_validate(raw)
+    config = SourcesConfig.model_validate(raw)
+    _expand_files_from(config, config_path.parent)
+    return config

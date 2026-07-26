@@ -83,6 +83,28 @@ The `ingest url` command auto-detects YouTube vs web URLs. For paywalled web art
   (44,066 chunks, 1,523 rows). Per-season *config* grouping now lives on the entries:
   `FileEntry.season` / `ArticleEntry.season` override the domain's, so one domain holds several
   seasons of curated work. **Don't reintroduce a per-season domain** — it silently narrows search.
+- **HTML files are extracted with trafilatura, not markdownify**: `parsers._extract_html` used to
+  convert the whole document, so a saved real-world page brought its nav, search box, menus, footer
+  and related-posts block into the corpus — ~600 of 2,800 words on a Reception Perception profile,
+  and the boilerplate lands *first*, making the opening chunk of every such document site chrome.
+  At a few hundred pages from one site that is a pile of near-identical junk chunks competing for
+  retrieval. trafilatura is what the `articles:` path already used, so a page saved to disk and the
+  same page fetched live now yield the same text; markdownify remains the fallback when no article
+  body is found.
+- **`files_from:` splices generated entries into a domain**: some corpus members are produced in
+  bulk by another tool rather than curated by hand — the ~220 Reception Perception player profiles
+  captured by `fantasy-data/scripts/fetch_rp.py --profiles`, which writes both the HTML and a
+  `files:` list. `DomainConfig.files_from` lists YAML targets (resolved relative to the config file)
+  whose `files:` are appended at load time, so `sources.yaml` stays the single record of what the
+  corpus contains without burying it under generated text and one machine's absolute paths. A
+  missing target raises rather than silently ingesting a smaller corpus than the config describes.
+- **RP profiles are registered as `files`, not `articles`, and their season comes from the URL
+  slug**: they are gated behind a paid subscription, so the fetcher captures the HTML once and `kb`
+  parses the local copy — an `articles:` entry would re-fetch a paid site with a second copy of the
+  session. And RP publishes a season's profiles the *following summer* (the Jordan Addison **2025**
+  profile went up 2026-07-13), so `season_for_date` would file every one of them a year late.
+  `FileEntry.season` carries the slug's year instead; prospect profiles use draft year - 1, matching
+  the quantitative tables where the 2026 prospect data carries `Year=2025`.
 - **`insights_fantasy_football` is an orphan collection**: 1,123 chunks, zero rows in kb.db, and no
   `season`/`published_at`/`source_type`/`title` metadata (only `analyst`). Invisible to `kb status`
   and to every season/date filter, but reachable if something passes that domain to `search_corpus`.

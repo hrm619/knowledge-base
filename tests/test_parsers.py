@@ -88,3 +88,32 @@ def test_extract_text_pdf(tmp_path):
     with patch.dict("sys.modules", {"pymupdf": mock_pymupdf}):
         result = extract_text(f)
     assert result == "PDF content here"
+
+
+class TestHtmlArticleExtraction:
+    """HTML files go through trafilatura so site chrome stays out of the corpus."""
+
+    PAGE = """<html><head><title>T</title></head><body>
+      <nav><a href="/a">WR Profiles</a><a href="/b">RB Profiles</a>Hit enter to search or ESC to close</nav>
+      <article><p>%s</p></article>
+      <footer>Copyright Reception Perception. All rights reserved.</footer>
+    </body></html>"""
+
+    def test_navigation_and_footer_are_dropped(self, tmp_path):
+        body = " ".join(["The receiver won against press coverage on a majority of his routes."] * 12)
+        path = tmp_path / "profile.html"
+        path.write_text(self.PAGE % body)
+
+        text = extract_text(path)
+
+        assert "press coverage" in text
+        assert "Hit enter to search" not in text
+        assert "All rights reserved" not in text
+
+    def test_falls_back_when_no_article_body_is_found(self, tmp_path):
+        path = tmp_path / "tiny.html"
+        path.write_text("<html><body><p>Short note</p></body></html>")
+
+        text = extract_text(path)
+
+        assert "Short note" in text

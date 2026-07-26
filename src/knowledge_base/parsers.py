@@ -53,9 +53,30 @@ def _extract_pdf(path: Path) -> str:
 
 
 def _extract_html(path: Path) -> str:
-    import markdownify
+    """Extract article text from a saved HTML page.
+
+    Uses trafilatura first — the same extractor the `articles:` path already uses in `web.py`,
+    so a page saved to disk and the same page fetched live now yield the same text.
+
+    markdownify converts the *whole document*, which for a real-world page means the nav, search
+    box, logo, menu lists, footer and related-posts block ride along with the article. On a saved
+    Reception Perception profile that is ~600 of 2,800 words, and — worse than the volume — the
+    boilerplate comes *first*, so the opening chunk of every such document is site chrome. Ingest
+    a few hundred pages from one site and the vector store fills with near-identical junk chunks
+    competing for retrieval.
+
+    Falls back to markdownify when trafilatura finds no article body (short or unusual pages),
+    so nothing that used to parse stops parsing.
+    """
+    import trafilatura
 
     html = path.read_text(encoding="utf-8")
+    text = trafilatura.extract(html, include_comments=False, include_tables=True)
+    if text and text.strip():
+        return text.strip()
+
+    import markdownify
+
     return markdownify.markdownify(html).strip()
 
 
