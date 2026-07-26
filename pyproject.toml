@@ -1,7 +1,7 @@
 [project]
 name = "knowledge-base"
 version = "0.1.0"
-description = "Vector store and semantic search for the quant-edge platform"
+description = "Vector store and semantic search over the analyst corpus, for quant-edge, a local fantasy-football research system"
 requires-python = ">=3.13"
 dependencies = [
     "chromadb",
