@@ -30,6 +30,10 @@ uv run pytest -k "test_name"         # single test by name
 
 All OpenAI calls are mocked. ChromaDB uses in-memory client. No API keys needed for tests.
 
+Tests marked `integration` need local-only captures that live outside the repo (see `files_from:`
+below) and skip with an explanatory reason when those are absent — that is why CI is green on a
+fresh checkout without the test being a no-op here. `uv run pytest -m integration` selects them.
+
 ## Lint, Format, Type-check (gated in CI)
 
 Astral tooling, installed via the `dev` extra (`uv pip install -e ".[dev]"`):

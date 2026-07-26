@@ -57,12 +57,50 @@ def test_load_valid_config(tmp_path):
     assert domain.files[0].title == "Test Article"
 
 
+REAL_CONFIG = Path(__file__).resolve().parent.parent / "config" / "sources.yaml"
+
+
+def _uncaptured_files_from(config_path: Path) -> list[str]:
+    """The real config's `files_from:` targets that aren't on this machine.
+
+    Resolved from the raw YAML rather than through `load_sources_config`, which is the code
+    under test: it raises on a missing target by design, so asking it would conflate "this
+    machine hasn't run the capture" with the regression the test exists to catch.
+    """
+    if not config_path.exists():
+        return []
+    raw = yaml.safe_load(config_path.read_text()) or {}
+    missing = []
+    for domain in (raw.get("domains") or {}).values():
+        for reference in domain.get("files_from") or []:
+            path = Path(reference)
+            if not path.is_absolute():
+                path = config_path.parent / path
+            if not path.exists():
+                missing.append(reference)
+    return missing
+
+
+_UNCAPTURED = _uncaptured_files_from(REAL_CONFIG)
+
+
+@pytest.mark.integration
+@pytest.mark.skipif(
+    bool(_UNCAPTURED),
+    reason=(
+        f"config/sources.yaml splices in generated file lists that are not on this machine: {_UNCAPTURED}. "
+        "Those are gitignored captures from a paid site, produced by "
+        "`fantasy-data/scripts/fetch_rp.py --profiles`, so CI can never have them. Nothing is broken — "
+        "run the capture to exercise this test locally."
+    ),
+)
 def test_load_real_config():
-    """Load the actual config/sources.yaml in the repo."""
-    config_path = Path(__file__).parent.parent / "config" / "sources.yaml"
-    if config_path.exists():
-        config = load_sources_config(config_path)
-        assert "fantasy_football" in config.domains
+    """Load the actual config/sources.yaml in the repo, splices and all."""
+    config = load_sources_config(REAL_CONFIG)
+    assert "fantasy_football" in config.domains
+    # The domain declares `files: []`, so every entry here arrived via `files_from` — this is
+    # the only test that proves the real config's splice targets still parse.
+    assert config.domains["fantasy_football"].files
 
 
 def test_invalid_trust_tier(tmp_path):

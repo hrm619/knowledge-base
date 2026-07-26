@@ -35,6 +35,15 @@ allow-direct-references = true
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+[tool.pytest.ini_options]
+# `integration` tests depend on local-only captures that live outside this repo (a sibling's
+# gitignored data-dev/). They skip when those are absent, so a plain `pytest` run is hermetic
+# and green on a fresh checkout, and still real on a machine that has run the capture. Select
+# them with `-m integration`; nothing deselects them by default.
+markers = [
+    "integration: requires local-only generated captures (skipped when they are not present)",
+]
+
 [tool.ruff]
 line-length = 120
 target-version = "py313"
