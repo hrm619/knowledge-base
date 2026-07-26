@@ -22,5 +22,14 @@ mkdir -p "$DEST_DIR"
 TIMESTAMP="$(date +%Y%m%d_%H%M%S)"
 DEST="$DEST_DIR/knowledge-base-$TIMESTAMP.tar.gz"
 
+# Unlike VACUUM INTO, tar overwrites without complaint — so a same-second second run would
+# silently replace the previous archive. Take the next free name instead: quietly destroying
+# a backup is the one failure a backup script must not have.
+SUFFIX=2
+while [ -e "$DEST" ]; do
+  DEST="$DEST_DIR/knowledge-base-$TIMESTAMP-$SUFFIX.tar.gz"
+  SUFFIX=$((SUFFIX + 1))
+done
+
 tar -czf "$DEST" -C "$(dirname "$SRC_DIR")" "$(basename "$SRC_DIR")"
 echo "Backed up $SRC_DIR -> $DEST"
