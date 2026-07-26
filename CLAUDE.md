@@ -63,6 +63,10 @@ The `ingest url` command auto-detects YouTube vs web URLs. For paywalled web art
 - **Own DB**: `kb.db` with `vector_sync` table tracking which content_items are embedded
 - **RA DB**: Read-only sqlite3 connection to `ra.db` — no imports from research-assistant
 - **Vector store**: ChromaDB with persistent storage, one collection per domain
+- **Backups**: `scripts/backup_corpus.sh [dest_dir]` (default `~/.knowledge-base-backups`, a
+  sibling of the data dir so a backup never archives its own predecessors) tars `~/.knowledge-base/`
+  whole. No retention policy; prune old snapshots by hand — the corpus is ~1GB, so tarballs aren't
+  small.
 - **Embeddings**: OpenAI `text-embedding-3-small`, 1536 dimensions
 - **Chunking**: 500 tokens, 50 overlap, sentence-boundary snapping, metadata headers prepended
 - **`season` is derived for channels, declared for files/articles**: `seasons.season_for_date`

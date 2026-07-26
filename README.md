@@ -29,6 +29,10 @@ format).
 - `~/.knowledge-base/chroma` — the embedded corpus (chroma is authoritative for search/filtering)
 - `~/.knowledge-base/kb.db` — sync bookkeeping
 
+`scripts/backup_corpus.sh [dest_dir]` (default `~/.knowledge-base-backups`) tars the whole
+directory. Rebuilding chroma from scratch means re-spending real OpenAI embedding budget, so
+run this before anything that touches the store wholesale.
+
 ## Setup
 
 ```bash
